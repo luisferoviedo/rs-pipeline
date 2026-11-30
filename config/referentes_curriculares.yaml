@@ -195,7 +195,7 @@ documentos:
   pais: México
   organismo: Secretaría de Educación Pública (SEP)
   titulo: Plan de Estudio para la Educación Preescolar, Primaria y Secundaria 2022 (edición web 2025)
-  version: Edición 2025 (hay segunda edición de 2024; vigente POR VERIFICAR)
+  version: Segunda edición, 2025, del Plan de Estudio 2022 (primera edición, 2024)
   fecha: POR VERIFICAR
   acto_de_adopcion: POR VERIFICAR
   url_oficial: https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/Plan%20de%20Estudio%202025%20-WEB-.pdf
@@ -208,7 +208,9 @@ documentos:
   notas: 'Luis Fer (4 nov 2026): lo vigente es el Plan de Estudio 2022 + el Programa Sintético Fase 6;
     este PDF queda como referencia, salvo que diga ser una edición del mismo Plan 2022 (en ese caso se
     le muestra). Luis Fer lo baja a mano y se registra con --ingesta-manual (estado referencia). URL:
-    https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/Plan%20de%20Estudio%202025%20-WEB-.pdf'
+    https://educacionbasica.sep.gob.mx/wp-content/uploads/2025/Plan_y_programas_de_estudio_2025/Plan%20de%20Estudio%202025%20-WEB-.pdf
+    Confirmado el 27 nov 2026 en su página legal: es la segunda edición (2025) del Plan de Estudio 2022.
+    Luis Fer decide que queda como referencia.'
   ruta_local: null
   fecha_descarga: null
   tamano_bytes: null

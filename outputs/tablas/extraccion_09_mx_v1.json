@@ -1,0 +1,85 @@
+{
+  "decision": "D60",
+  "fecha": "2026-11-27",
+  "pdftotext": "pdftotext version 26.08.0",
+  "inventario": {
+    "archivo": "config/referentes_curriculares.yaml",
+    "sha256": "3a65da4bfbf998b9d269f79e2b8f1a8f1d3cd14e92e261ed144f443db92cddcd"
+  },
+  "documentos": {
+    "MX-PSINT-F6": {
+      "archivo": "data/raw/curriculo/MX-PSINT-F6.pdf",
+      "sha256": "8e907bd1968369a34858f88c87aa0fbc500a7f60048a26e2d5af50df3fbc928d",
+      "paginas": [
+        55,
+        72
+      ],
+      "unidades": 89,
+      "por_grado": {
+        "1": {
+          "disciplina": "Biología",
+          "contenidos": 9,
+          "pda": 21
+        },
+        "2": {
+          "disciplina": "Física",
+          "contenidos": 10,
+          "pda": 31
+        },
+        "3": {
+          "disciplina": "Química",
+          "contenidos": 12,
+          "pda": 37
+        }
+      },
+      "finalidades_de_contexto": 6
+    },
+    "MX-MCCEMS-CNEYT-2025": {
+      "archivo": "data/raw/curriculo/MX-MCCEMS-CNEYT-2025.pdf",
+      "sha256": "0c3820ac2551276d7a4227b5dedad9c6845dbfac16b416d1d2c1d5c25a4ed0d5",
+      "paginas": [
+        14,
+        30
+      ],
+      "unidades": 48,
+      "por_semestre": {
+        "1": {
+          "asignatura": "Invitación a la ciencia. Naturaleza de la materia",
+          "propositos": 8
+        },
+        "2": {
+          "asignatura": "El poder de la energía",
+          "propositos": 8
+        },
+        "3": {
+          "asignatura": "Nuestro hogar. El sistema terrestre",
+          "propositos": 8
+        },
+        "4": {
+          "asignatura": "El poder de la química",
+          "propositos": 8
+        },
+        "5": {
+          "asignatura": "Del átomo al universo. Fuerza y Energía",
+          "propositos": 8
+        },
+        "6": {
+          "asignatura": "¿Qué es la vida? Evolución y diversidad biológica",
+          "propositos": 8
+        }
+      },
+      "compuestos_conservados": [
+        "volumen-volumen"
+      ],
+      "practicas_de_contexto": {
+        "Indagación": 6,
+        "Razonamiento científico": 6,
+        "Sistematización": 6
+      },
+      "conceptos_transversales_de_contexto": 7
+    }
+  },
+  "unidades": 137,
+  "salida_datos": "data/processed/curriculo/enunciados_09_mx_v1.jsonl",
+  "salida_datos_sha256": "2ca2cb1366967a989f7acd0e9e667ec9db200e3d1492475b95f239bd23c38591"
+}
