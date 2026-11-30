@@ -149,7 +149,7 @@ documentos:
     Ciências da Natureza, anos finais del Fundamental'
   version: 2018 (BNCC completa, versão homologada; el PDF se creó el 13/12/2018 y se modificó el 19/12/2018)
   fecha: 2018-12
-  acto_de_adopcion: Resolução CNE/CP (número y fecha POR VERIFICAR)
+  acto_de_adopcion: Resolução CNE/CP nº 2, de 22/12/2017 (vista en fuente secundaria)
   url_oficial: https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf
   idioma: pt
   nivel_cine:
@@ -160,7 +160,10 @@ documentos:
   notas: 'Luis Fer (4 nov 2026): este mismo PDF de 600 páginas (nombre original BNCC_EI_EF_110518_versaofinal_site.pdf)
     es la BNCC completa de 2018 y sirve para los dos ids; el Ensino Médio empieza hacia la p. 461 del
     índice (los códigos EM13CNT101... aparecen en la página PDF 557). Se extrae solo el área Ciências
-    da Natureza de los anos finais (códigos EF06CI.. a EF09CI..).'
+    da Natureza de los anos finais (códigos EF06CI.. a EF09CI..).
+    Acto de adopción, vista en fuente secundaria (búsqueda del 29 nov 2026; copia de ABMES:
+    https://abmes.org.br/public/arquivos/legislacoes/Res-CP-CNE-002-2017-12-22.pdf). No se ha leído
+    el texto oficial.'
   ruta_local: data/raw/curriculo/BR-BNCC-2018.pdf
   fecha_descarga: '2026-11-04'
   tamano_bytes: 3058960
@@ -184,7 +187,10 @@ documentos:
   estado: aprobado_manual
   notas: 'Mismo PDF que BR-BNCC-EF-2018 (data/raw/curriculo/BR-BNCC-2018.pdf); no hay descarga aparte
     (la URL de gov.br daba 404). Ver la nota de BR-BNCC-EF-2018. Resolución: https://www.gov.br/mec/pt-br/cne/pdf/normas-classificadas-por-assunto/base-nacional-comum-curricular-ensino-medio-bncc-em/rcp004_18.pdf
-    Ingesta manual registrada el 2026-11-04.'
+    Ingesta manual registrada el 2026-11-04.
+    Vigencia, pendiente declarado (29 nov 2026): la Lei 14.945/2024 reformó el Ensino Médio. No se
+    halló una BNCC de Ciências da Natureza revisada ni se ha confirmado que la de 2018 siga sin
+    cambios al 3 nov 2026. Se usa la BNCC 2018.'
   ruta_local: data/raw/curriculo/BR-BNCC-2018.pdf
   fecha_descarga: '2026-11-04'
   tamano_bytes: 3058960

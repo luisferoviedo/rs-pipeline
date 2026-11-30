@@ -1,0 +1,111 @@
+{
+  "decision": "D60",
+  "fecha": "2026-11-29",
+  "pdftotext": "pdftotext version 26.08.0",
+  "inventario": {
+    "archivo": "config/referentes_curriculares.yaml",
+    "sha256": "cadcf8c9a74eb5204bbda160795a00bda155e9daae346b0be5107389e495ba21"
+  },
+  "documentos": {
+    "BR-BNCC-EF-2018": {
+      "archivo": "data/raw/curriculo/BR-BNCC-2018.pdf",
+      "sha256": "ad623d7b33986a4e87e1441a4e675064cd30db3650b86a75caefa476e802272b",
+      "paginas": [
+        326,
+        353
+      ],
+      "unidades": 63,
+      "por_ano": {
+        "6": {
+          "habilidades": 14,
+          "por_unidad_tematica": {
+            "Matéria e energia": 4,
+            "Vida e evolução": 6,
+            "Terra e Universo": 4
+          },
+          "codigos": [
+            "EF06CI01",
+            "EF06CI14"
+          ]
+        },
+        "7": {
+          "habilidades": 16,
+          "por_unidad_tematica": {
+            "Matéria e energia": 6,
+            "Vida e evolução": 5,
+            "Terra e Universo": 5
+          },
+          "codigos": [
+            "EF07CI01",
+            "EF07CI16"
+          ]
+        },
+        "8": {
+          "habilidades": 16,
+          "por_unidad_tematica": {
+            "Matéria e energia": 6,
+            "Vida e evolução": 5,
+            "Terra e Universo": 5
+          },
+          "codigos": [
+            "EF08CI01",
+            "EF08CI16"
+          ]
+        },
+        "9": {
+          "habilidades": 17,
+          "por_unidad_tematica": {
+            "Matéria e energia": 7,
+            "Vida e evolução": 6,
+            "Terra e Universo": 4
+          },
+          "codigos": [
+            "EF09CI01",
+            "EF09CI17"
+          ]
+        }
+      },
+      "por_unidad_tematica": {
+        "Matéria e energia": 23,
+        "Vida e evolução": 22,
+        "Terra e Universo": 18
+      },
+      "competencias_de_area_de_contexto": 8
+    },
+    "BR-BNCC-EM-2018": {
+      "archivo": "data/raw/curriculo/BR-BNCC-2018.pdf",
+      "sha256": "ad623d7b33986a4e87e1441a4e675064cd30db3650b86a75caefa476e802272b",
+      "paginas": [
+        555,
+        562
+      ],
+      "unidades": 26,
+      "por_competencia": {
+        "1": {
+          "habilidades": 7,
+          "codigos": [
+            "EM13CNT101",
+            "EM13CNT107"
+          ]
+        },
+        "2": {
+          "habilidades": 9,
+          "codigos": [
+            "EM13CNT201",
+            "EM13CNT209"
+          ]
+        },
+        "3": {
+          "habilidades": 10,
+          "codigos": [
+            "EM13CNT301",
+            "EM13CNT310"
+          ]
+        }
+      }
+    }
+  },
+  "unidades": 89,
+  "salida_datos": "data/processed/curriculo/enunciados_09_br_v1.jsonl",
+  "salida_datos_sha256": "f0943d97d9d572d8d396dd34ed70375ede92bb683bf8fed3bef638a5493e0e23"
+}
