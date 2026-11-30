@@ -12,9 +12,10 @@ registró su extracción (sha256 y conteo) y arma:
   a ciegas. Una unidad se puede retirar con su motivo (RETIRADAS): entra la siguiente
   de la misma baraja y el reemplazo queda en el resumen.
 
-La tabla de textos marca además los que son ejemplo del libro de códigos: quedan fuera
-de la muestra de verificación humana. El script falla si un ejemplo no tiene el texto
-exacto de su unidad o está en el piloto.
+La tabla de textos marca además los que tienen su código a la vista en el libro (sus
+ejemplos y las unidades de sus casos límite): quedan fuera de la muestra de verificación
+humana. El script falla si un ejemplo no tiene el texto exacto de su unidad, si una
+unidad de un caso límite no existe o si alguna de ellas está en el piloto.
 
 Las dos tablas traen texto y van a data/processed/curriculo/ (fuera de git); a
 outputs/tablas/ van los resúmenes, sin texto.
@@ -274,6 +275,61 @@ def marcar_ejemplos(textos: list[dict], ejemplos: dict[str, str]) -> list[dict]:
     return marcados
 
 
+def casos_limite_del_libro(
+    libro: dict, unidades: list[dict], muestra: list[dict]
+) -> dict[str, str]:
+    """id_unidad -> id_texto de las unidades que un caso límite deja a la vista."""
+    por_id = {u["id_unidad"]: u for u in unidades}
+    piloto = {m["id_texto"] for m in muestra}
+    salida: dict[str, str] = {}
+    for criterio in libro["criterios"]:
+        casos = (
+            criterio["casos_limite_resueltos"]
+            if "casos_limite_resueltos" in criterio
+            else []
+        )
+        for caso in casos:
+            if not caso.get("unidades_fuera_de_verificacion"):
+                fallar(f"caso límite sin unidades: {caso.get('alcance')}")
+            for i in caso["unidades_fuera_de_verificacion"]:
+                if i not in por_id:
+                    fallar(f"unidad de un caso límite que no existe: {i}")
+                clave = id_texto(normalizar(por_id[i]["texto"]))
+                if clave in piloto:
+                    fallar(f"unidad de un caso límite en el piloto: {i}")
+                salida[i] = clave
+    return salida
+
+
+def marcar_casos_limite(textos: list[dict], casos: dict[str, str]) -> list[dict]:
+    """Agrega las unidades de casos límite y saca sus textos de la verificación."""
+    marcados = []
+    for t in textos:
+        suyos = sorted(i for i, clave in casos.items() if clave == t["id_texto"])
+        marcados.append(
+            t
+            | {
+                "caso_limite_en_libro": suyos,
+                "fuera_de_verificacion": t["fuera_de_verificacion"] or bool(suyos),
+            }
+        )
+    return marcados
+
+
+def resumen_verificacion(textos: list[dict]) -> dict:
+    """Qué queda fuera de la muestra de verificación y cuántos textos son elegibles."""
+    fuera = [t for t in textos if t["fuera_de_verificacion"]]
+    visibles = {
+        i for t in fuera for i in t["ejemplo_en_libro"] + t["caso_limite_en_libro"]
+    }
+    return {
+        "unidades_con_codigo_a_la_vista": len(visibles),
+        "textos": len(fuera),
+        "unidades_con_esos_textos": sum(t["n_unidades"] for t in fuera),
+        "textos_elegibles": len(textos) - len(fuera),
+    }
+
+
 def conteos_textos(unidades: list[dict], textos: list[dict]) -> dict:
     por_estrato = {}
     for estrato in ESTRATOS:
@@ -312,10 +368,10 @@ def _escribir_resumen(ruta: Path, resumen: dict) -> None:
 
 
 def correr(carpeta_datos: Path, carpeta_resumenes: Path) -> tuple[dict, dict]:
-    datos_textos = carpeta_datos / "textos_unicos_09_v3.jsonl"
-    datos_muestra = carpeta_datos / "muestra_piloto_09_v3.jsonl"
-    res_textos = carpeta_resumenes / "textos_unicos_09_v3.json"
-    res_muestra = carpeta_resumenes / "muestra_piloto_09_v3.json"
+    datos_textos = carpeta_datos / "textos_unicos_09_v4.jsonl"
+    datos_muestra = carpeta_datos / "muestra_piloto_09_v4.jsonl"
+    res_textos = carpeta_resumenes / "textos_unicos_09_v4.json"
+    res_muestra = carpeta_resumenes / "muestra_piloto_09_v4.json"
     for ruta in (datos_textos, datos_muestra, res_textos, res_muestra):
         if ruta.exists():
             fallar(f"ya existe {ruta}; no se sobrescribe")
@@ -339,7 +395,8 @@ def correr(carpeta_datos: Path, carpeta_resumenes: Path) -> tuple[dict, dict]:
         fallar(f"falta {LIBRO}")
     libro = yaml.safe_load(LIBRO.read_text(encoding="utf-8"))
     ejemplos = ejemplos_del_libro(libro, unidades, muestra)
-    textos = marcar_ejemplos(agrupar(unidades), ejemplos)
+    casos = casos_limite_del_libro(libro, unidades, muestra)
+    textos = marcar_casos_limite(marcar_ejemplos(agrupar(unidades), ejemplos), casos)
     _escribir_jsonl(datos_textos, textos)
     _escribir_jsonl(datos_muestra, muestra)
     comun = {"decision": "D61", "fecha": date.today().isoformat(), "entradas": entradas}
@@ -355,10 +412,15 @@ def correr(carpeta_datos: Path, carpeta_resumenes: Path) -> tuple[dict, dict]:
             "unidades": len(ejemplos),
             "textos_fuera_de_verificacion": len(set(ejemplos.values())),
             "unidades_con_esos_textos": sum(
-                t["n_unidades"] for t in textos if t["fuera_de_verificacion"]
+                t["n_unidades"] for t in textos if t["ejemplo_en_libro"]
             ),
             "id_unidad": sorted(ejemplos),
         },
+        "casos_limite_del_libro": {
+            "unidades": len(casos),
+            "id_unidad": sorted(casos),
+        },
+        "fuera_de_verificacion": resumen_verificacion(textos),
         "salida_datos": relativa(datos_textos),
         "salida_datos_sha256": sha256_de(datos_textos),
     }

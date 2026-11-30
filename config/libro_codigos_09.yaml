@@ -1,8 +1,8 @@
 # Libro de códigos 09: codificación de enunciados curriculares (Bloque 9; D56, D60, D61).
-# Reglas aprobadas por Luis Fer (D61 y su adenda); definiciones cotejadas, por aprobar. Texto de los criterios: criterios_v1.yaml.
-version: 09_v3
+# Aprobado por Luis Fer (29 nov 2026; D61, cuarta adenda). Texto de los criterios: criterios_v1.yaml.
+version: 09_v5
 decision: D61
-estado: 'borrador 09_v3: pendiente de aprobación; los puntos por confirmar están en D61'
+estado: 'aprobado por Luis Fer (29 nov 2026), con el cambio de C08 de la cuarta adenda a D61'
 fuente_criterios:
   archivo: config/criterios_v1.yaml
   sha256: 798e93c1f20bfd9353bf12fb38cc4466ccd9aac55baf3f565ec31f811a05805a
@@ -355,7 +355,7 @@ criterios:
     las condiciones de los sistemas simulados, utilice instrumentos virtuales y observe los cambios producidos en
     los fenómenos estudiados, facilitando la exploración de relaciones entre variables, la formulación de predicciones
     y la comprensión de procesos científicos.
-  estado: lista nueva (D52 y D53 no definieron C03), aprobada en D61 y ajustada en su adenda
+  estado: lista nueva (D52 y D53 no definieron C03), aprobada en D61 y ajustada y confirmada en sus adendas
   exige: El estudiante interviene sobre un fenómeno o un sistema, real o simulado.
   cuenta:
   - Manipula, modifica o controla variables o condiciones.
@@ -373,6 +373,21 @@ criterios:
   - Solo mide con un instrumento (va a C05).
   - «Verifico el efecto de…» sin decir que el estudiante cambia algo o experimenta.
   - Construye explicaciones, argumentos, nociones o modelos conceptuales.
+  casos_limite_resueltos:
+  - alcance: Perú, 4.º desempeño de «Diseña y construye soluciones tecnológicas» (disena.4), de 1.º a 5.º
+    enunciado: 'En 3.º a 5.º empieza «Realiza pruebas repetitivas para verificar el funcionamiento de la solución
+      tecnológica según los requerimientos establecidos»; en 1.º y 2.º, «Comprueba el funcionamiento de su solución
+      tecnológica según los requerimientos establecidos». Todos piden explicar «los cambios o ajustes realizados».'
+    C03: 1
+    razon_C03: prueba la solución y explica los ajustes realizados (regla «prueba y ajusta»).
+    C08: 1
+    razon_C08: la cubre la regla vigente «comprueba su solución frente a requisitos que el texto menciona».
+    confirmado: 'Incluye 1.º y 2.º: «Comprueba el funcionamiento…» también es probar.'
+    unidades_fuera_de_verificacion:
+    - PE-PCS-2016:S2.disena.4
+    - PE-PCS-2016:S3.disena.4
+    - PE-PCS-2016:S4.disena.4
+    - PE-PCS-2016:S5.disena.4
   ejemplos:
     1:
     - id_unidad: CO-DBA-CN:G9.D3.E1
@@ -426,7 +441,7 @@ criterios:
   enunciado: El laboratorio virtual debe proporcionar herramientas y escenarios que permitan al estudiante ejecutar
     procedimientos experimentales, utilizar instrumentos de medición, recolectar y procesar datos, representar resultados
     e interpretar fenómenos científicos para construir explicaciones sustentadas en evidencias.
-  estado: lista del libro v3 (D52, D53) adaptada; ampliada en la adenda a D61
+  estado: lista del libro v3 (D52, D53) adaptada; ampliada y confirmada en las adendas a D61
   exige: El estudiante mide, registra, representa, analiza o interpreta datos, los haya producido quien sea.
   cuenta:
   - Mide con un instrumento, real o virtual.
@@ -492,7 +507,7 @@ criterios:
   enunciado: El laboratorio virtual debe permitir contrastar los resultados obtenidos por los estudiantes con representaciones,
     respuestas y soluciones de referencia, facilitando la verificación de procedimientos, la identificación de errores
     conceptuales y la autorregulación del aprendizaje mediante la interpretación de resultados y el diálogo pedagógico.
-  estado: lista del libro v3 (D52, D53) adaptada, aprobada en D61
+  estado: lista del libro v3 (D52, D53) adaptada, aprobada en D61 y ampliada en su cuarta adenda
   exige: El estudiante contrasta algo suyo (resultado, predicción, hipótesis, respuesta, solución o cálculo) con
     una referencia, o comprueba una ley, una relación o un resultado esperado.
   cuenta:
@@ -501,14 +516,15 @@ criterios:
   - Compara su resultado, conclusión o respuesta con la teoría, un valor de referencia, evidencias o fuentes científicas.
   - Compara su cálculo o su modelo con una simulación o con el montaje real.
   - Verifica una ley, una relación entre variables, una hipótesis o una predicción.
+  - 'Verifica el efecto de una variable sobre otra: es verificar una relación, aunque el texto no use esa palabra.'
   - Comprueba su solución frente a requisitos que el texto menciona.
   no_cuenta:
   - Solo predice o formula hipótesis.
   - Observa un fenómeno o un principio sin compararlo con nada.
   - Compara objetos, fenómenos, organismos, teorías o modelos entre sí, sin un resultado o hipótesis propios.
   - Compara solo con compañeros u otras personas (es diálogo entre pares, C04).
-  - «Verifico» sobre un proceso, una propiedad, un método, una utilidad, un efecto o una diferencia, sin nombrar
-    ley, relación, hipótesis ni predicción.
+  - «Verifico» sobre un proceso, una propiedad, un método, una utilidad o una diferencia, sin nombrar ley, relación,
+    efecto de una variable, hipótesis ni predicción.
   - Comprueba un funcionamiento sin nombrar la referencia.
   - Que el docente corrija (C04).
   ejemplos:
@@ -530,6 +546,13 @@ criterios:
       texto: Verifico relaciones entre distancia recorrida, velocidad y fuerza involucrada en diversos tipos de
         movimiento.
       razon: verifica relaciones entre variables.
+    - id_unidad: CO-EBC-2004:G10-11.entorno_fisico.6
+      texto: Verifico el efecto de presión y temperatura en los cambios químicos.
+      razon: verifica el efecto de unas variables; es una relación.
+    - id_unidad: CO-EBC-2004:G6-7.me_aproximo.5
+      texto: Diseño y realizo experimentos y verifico el efecto de modificar diversas variables para dar respuesta
+        a preguntas.
+      razon: verifica el efecto de modificar variables; es una relación.
     - id_unidad: PE-PCS-2016:S1.disena.4
       texto: Comprueba el funcionamiento de su solución tecnológica según los requerimientos establecidos. Explica
         su construcción, y los cambios o ajustes realizados sobre la base de conocimientos científicos o en prácticas

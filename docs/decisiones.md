@@ -687,3 +687,64 @@ Decisiones de Luis Fer sobre el borrador `09_v2`, sin ningún código asignado t
 - **Comprobación de exposición (implementación).** Se buscó en el registro de la sesión en que se escribió el libro el comienzo distintivo de cada texto del piloto (40 caracteres o más). El de `G9.D5.E3` no aparece. Además de `G9.D3.E3`, aparecen el de `CO-ICFES-MR-CN-S11:E3.1` y los 5 de PISA del piloto, como ya se había declarado (se leyeron las 58 unidades de ICFES y PISA); siguen en el piloto.
 - **Implementación (revisable).** Los retiros van en `RETIRADAS` (`textos_09.py`), cada uno con su motivo; el script falla si se retira una unidad que no está en la muestra. La baraja y la semilla no cambian. El resumen de la muestra guarda la cadena de reemplazos. Libro `09_v3` (solo agrega la limitación y su versión). Salidas `textos_unicos_09_v3` y `muestra_piloto_09_v3`; las `v1` y `v2` no se tocan y dejan de usarse.
 - **Siguen por confirmar.** (1) La regla de construir sin probar aplicada a circuitos y montajes (C03 = 0). (2) Graficar sin mención de datos (C05 = 0). (3) «Explica los cambios o ajustes realizados» (Perú, `disena.4`) en C03: el libro no lo resuelve; propuesta, 1.
+
+### Tercera adenda a D61 (29 nov 2026, antes de codificar): puntos resueltos, cotejo y tamaño de la verificación
+Decisiones de Luis Fer sobre el libro `09_v3`, sin ningún código asignado todavía. Cierra los tres puntos «por confirmar» de la segunda adenda.
+- **(1) y (2), aprobados como estaban aplicados.** Construir un circuito o un montaje sin probarlo y ajustarlo es C03 = 0. Graficar sin mención de datos es C05 = 0.
+- **(3) Perú, `disena.4`: C03 = 1.** Razón de Luis Fer: el texto empieza con «Realiza pruebas repetitivas para verificar el funcionamiento…», y la regla vigente de C08 («comprueba contra requisitos nombrados») ya lo cubre, así que no hace falta regla nueva. Queda en el libro como caso límite resuelto, con C03 = 1 y C08 = 1.
+  - *Verificación contra los textos (Claude):* ese comienzo es el de 3.º, 4.º y 5.º; en 1.º y 2.º el texto empieza con «Comprueba el funcionamiento de su solución tecnológica según los requerimientos establecidos». Los cinco nombran los requerimientos y piden explicar los cambios o ajustes realizados, y la decisión se anota para los cinco.
+  - *Efecto en la verificación:* el caso límite no agrega unidades de ejemplo. Siguen 35 ejemplos y 737 textos elegibles, aunque el libro deja a la vista el C03 y el C08 de `S2` a `S5.disena.4` (`S1` ya era ejemplo). Sacarlos dejaría 734 elegibles y la muestra seguiría en 151. Por decidir.
+- **`CO-ICFES-MR-CN-S11:E3.1` se queda en el piloto (declarado).** Claude leyó las 43 unidades del ICFES al escribir el libro, así que ninguna otra sería más independiente, y cambiarla dejaría al ICFES sin representación (se comprobó: tras saltar un ejemplo, entraría una unidad de los EBC). Su valor es permitir el cotejo del código a ciegas contra la competencia declarada en el documento.
+- **Limitación de PISA (segunda adenda), junto con lo anterior:** sus 15 unidades no ponen a prueba el código de competencia PISA; sí sirven para ICFES, C03, C05 y C08.
+- **Cotejo contra la competencia declarada, en otros documentos.** Luis Fer anota que el mismo cotejo se podrá hacer con Perú, México y el Ensino Médio de Brasil.
+  - *Verificación contra los datos (Claude):* `PE-PCS-2016` (3 competencias) y `BR-BNCC-EM-2018` (3 competencias específicas) traen competencia declarada por unidad. **México no:** `MX-PSINT-F6` trae disciplina y `MX-MCCEMS-CNEYT-2025` trae asignatura; ninguno declara una competencia por unidad. Queda anotado para Perú y el Ensino Médio de Brasil; México, por decidir.
+  - Las competencias de Perú y de Brasil son de marcos propios: la correspondencia con las del ICFES y PISA se debe fijar antes de ver los códigos.
+- **Tamaño de la verificación, aprobado (151 textos).** Cada celda país × CINE toma el mayor entre su 15 % redondeado hacia arriba y 10, con el tope del tamaño de la celda. La celda Perú «2–3» entra con su único texto. Reemplaza, para el tamaño, la lectura de un 15 % sobre el total (111). Las discrepancias de D56 se suman aparte.
+
+| Celda | Textos elegibles | Muestra |
+|---|---|---|
+| Argentina 2 · 3 | 73 · 25 | 11 · 10 |
+| Brasil 2 · 3 | 61 · 25 | 10 · 10 |
+| Colombia 2 · 3 · 2–3 | 167 · 127 · 17 | 26 · 20 · 10 |
+| México 2 · 3 | 86 · 48 | 13 · 10 |
+| OCDE (PISA) 2–3 | 15 | 10 |
+| Perú 2 · 3 · 2–3 | 54 · 38 · 1 | 10 · 10 · 1 |
+| **Total** | **737** | **151** |
+
+- **Libro `09_v4`** (agrega el caso límite y actualiza estados; ninguna regla ni ejemplo cambia). Los textos y la muestra no cambian: siguen vigentes `textos_unicos_09_v3` y `muestra_piloto_09_v3`, cuyo resumen registra el libro `09_v3` (en git, commit `4f71699`).
+
+### Cuarta adenda a D61 (29 nov 2026, antes de codificar): aprobación del libro, cambio en C08 y exclusiones
+Luis Fer leyó el libro completo y lo aprueba con un cambio y tres confirmaciones. Sin ningún código asignado todavía.
+- **Cambio en C08.** Verificar el efecto de una variable sobre otra cuenta como verificar una relación → C08 = 1. Razón: «Verifico relaciones entre distancia, velocidad y fuerza» estaba en 1 y «Verifico el efecto de presión y temperatura en los cambios químicos» en 0, siendo el mismo tipo de enunciado; la diferencia era solo la palabra del redactor. Textos afectados: `CO-EBC-2004:G10-11.entorno_fisico.6` y `CO-EBC-2004:G6-7.me_aproximo.5`, que pasan a ser ejemplos de C08 = 1 (ya eran ejemplos de C03).
+- **C03 no cambia:** «verifico el efecto» sigue en 0 si no dice que el estudiante cambie algo.
+- **(a)** `disena.4` incluye 1.º y 2.º: «Comprueba el funcionamiento…» también es probar.
+- **(b)** `S2` a `S5.disena.4` salen de la verificación por tener su código a la vista, igual que los 35 ejemplos. Son 4 unidades en 3 textos (4.º y 5.º comparten texto): quedan **734 elegibles** y la muestra sigue en **151**. En la tabla de la tercera adenda cambian dos celdas: Perú 2, de 54 a 52 elegibles, y Perú 3, de 38 a 37; ambas siguen con 10.
+- **(c)** México no tiene competencia declarada por unidad: el cotejo queda solo para Perú y el Ensino Médio de Brasil.
+- **Libro `09_v5`, aprobado.** Salidas sin cambios: `textos_unicos_09_v3` y `muestra_piloto_09_v3`.
+- **Implementación (revisable).** Las 4 unidades van en `unidades_fuera_de_verificacion` del caso límite del libro; una prueba nueva comprueba contra los datos los 734 elegibles y los 151. La columna `fuera_de_verificacion` de `textos_unicos_09_v3` marca solo los 35 ejemplos: la muestra de verificación debe excluir las dos listas. Marcarlas en la tabla exige cambiar aserciones de pruebas ya confirmadas (35 textos, 737 elegibles); pendiente de autorización.
+
+#### Correspondencia de competencias para el cotejo (propuesta aprobada en la quinta adenda)
+Se fija antes de asignar cualquier código, a partir del texto literal de cada competencia en el contexto de las unidades (Perú: `competencia` y `estandar_cneb`, niveles 6 y 7; Brasil: `competencia_texto`), frente a las definiciones citadas en el libro. Claude ya había visto textos de unidades de Perú y Brasil al escribir el libro. Esta correspondencia no va en el libro: quien codifica no ve la competencia declarada.
+
+| Competencia declarada | ICFES | PISA | Textos | Razón |
+|---|---|---|---|---|
+| PE Indaga mediante métodos científicos para construir conocimientos | indagación (limpia) | 2 (limpia) | 20 | El estándar pide «a partir de preguntas e hipótesis», «Diseña un plan de recojo de datos» y «Analiza tendencias o relaciones en los datos»: preguntas, diseño e interpretación de datos en los dos marcos. |
+| PE Explica el mundo físico basándose en conocimientos sobre los seres vivos, materia y energía, biodiversidad, Tierra y universo | explicación de fenómenos (limpia) | 1 (parcial) | 60 | El estándar abre con «Explica, con base en evidencia»; además pide «Argumenta su posición frente a las implicancias», que en el libro es PISA 3. |
+| PE Diseña y construye soluciones tecnológicas para resolver problemas de su entorno | sin correspondencia | sin correspondencia | 10 | Ninguno de los dos marcos define diseñar soluciones tecnológicas (PISA 2 es diseño de indagación). Además, la decisión 6 obliga a codificarlo uso comprensivo y PISA 1: el cotejo mediría esa regla. |
+| BR 1: «Analisar fenômenos naturais e processos tecnológicos […] para propor ações individuais e coletivas» | sin correspondencia limpia | sin correspondencia limpia | 7 | Se define por un tema («matéria e energia») y junta analizar con proponer acciones: caben uso comprensivo o explicación, y PISA 1 o 3. |
+| BR 2: «Analisar e utilizar interpretações […] para elaborar argumentos, realizar previsões […] e fundamentar e defender decisões éticas e responsáveis» | sin correspondencia limpia | sin correspondencia limpia | 9 | Argumentar es explicación y predecir es indagación en el ICFES; en PISA, predecir es 1 y defender decisiones es 3. |
+| BR 3: «Investigar situações-problema e avaliar aplicações […] para propor soluções […] e comunicar suas descobertas e conclusões» | indagación (parcial) | sin correspondencia limpia | 9 | Investigar con procedimientos y comunicar es indagación, pero también pide proponer soluciones; en PISA junta 2 (investigar), 3 (evaluar y comunicar) y 1 (soluciones). |
+
+«Textos» son los textos únicos de cada competencia que no tienen su código a la vista en el libro.
+- **Regla para el cotejo.** Concordancia solo en las celdas «limpia» (PE Indaga en ICFES y PISA; PE Explica en ICFES). Las «parcial» (PE Explica en PISA; BR 3 en ICFES) se reportan aparte. En las demás se reporta la distribución de códigos, sin concordancia. En todas las filas se muestra la distribución completa.
+
+### Quinta adenda a D61 (29 nov 2026, antes de codificar): cotejo aprobado y exclusiones marcadas
+Decisiones de Luis Fer, sin ningún código asignado todavía.
+- **Correspondencia aprobada como se propuso** (tabla de arriba). Concordancia solo en las celdas «limpia»; las «parcial» se reportan aparte; en las demás, solo la distribución de códigos. Quedan fuera los textos con código a la vista en el libro.
+- **No se espera una concordancia del 100 %.** Cada competencia agrupa capacidades que pueden caer en categorías distintas (por ejemplo, «evalúa y comunica» de PE Indaga puede ser PISA 3). Se reporta la proporción, sin umbral de aprobación, y el desacuerdo se interpreta, no se corrige.
+- **Brasil** queda sin correspondencia limpia y no se fuerza. Se descarta la alternativa de dos competencias válidas por fila.
+- **Cambio de especificación en pruebas confirmadas (autorizado por Luis Fer).** Creció el conjunto de textos excluidos de la verificación; no es un ajuste para que las pruebas pasen. Luis Fer autorizó cambiar las aserciones de 35 a 39 y de 737 a 734.
+  - *Cómo quedaron las cifras:* 39 son **unidades** con código a la vista (35 ejemplos, que no cambian, más 4 de `disena.4`). En **textos** son 38, no 39, porque 4.º y 5.º comparten el suyo; con sus repeticiones suman 49 unidades (antes 45). Elegibles: 734 (antes 737). La muestra sigue en 151.
+  - *Líneas cambiadas en `tests/test_textos_09.py`:* en la prueba de los ejemplos del libro, `(35, 45)` pasa a `(38, 49)` y `737` a `734`, y se agregan las aserciones de las 4 unidades y de las 39. Además, los nombres de las salidas pasan de `_v3` a `_v4`. Las aserciones del piloto (35 unidades) no cambian.
+- **Marca en la tabla de textos.** `textos_unicos_09_v4` agrega `caso_limite_en_libro` y pone `fuera_de_verificacion` en los textos de `S2` a `S5.disena.4`; el script lee la lista del caso límite del libro y falla si una unidad no existe o está en el piloto. Resuelve el pendiente de la cuarta adenda. `muestra_piloto_09_v4` tiene el mismo contenido que la `v3`. Las salidas anteriores no se tocan y dejan de usarse. El libro `09_v5` no cambia.
+- **No se fijan en el libro** `CO-EBC-2004:G8-9.me_aproximo.4` ni `CO-EBC-2004:G6-7.entorno_fisico.2`, cercanos a la regla de C08: el primero lo resuelve la regla nueva y el segundo la regla de duda. Sin fijar, siguen en la verificación, que es donde sirven los casos fronterizos.

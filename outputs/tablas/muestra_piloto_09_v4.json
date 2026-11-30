@@ -1,0 +1,322 @@
+{
+  "decision": "D61",
+  "fecha": "2026-11-29",
+  "entradas": [
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_v2.jsonl",
+      "sha256": "71dfefe7351123926f49b00f60eb86a86e365fe435d7859816d02f0fa44dc881",
+      "unidades": 58
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_dba_v1.jsonl",
+      "sha256": "7f0979e9afe6d7906849c20b33d86aa5a732220d95fab47d13bab004beede0a7",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ebc_v1.jsonl",
+      "sha256": "38e57f2972d05a08a607f61b7491935d5e5bf4d1b69498624299ea0c9734fd32",
+      "unidades": 231
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_pe_v1.jsonl",
+      "sha256": "ab5578798d2a62946d4352da0472b558f252e43b60de8fb64133267b835fcfff",
+      "unidades": 107
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ar_v1.jsonl",
+      "sha256": "897d38fd1fb9515d15bea540e761d1b30ed7db4a8199e0dfe1604cb9999e48bf",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_mx_v1.jsonl",
+      "sha256": "2ca2cb1366967a989f7acd0e9e667ec9db200e3d1492475b95f239bd23c38591",
+      "unidades": 137
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_br_v1.jsonl",
+      "sha256": "f0943d97d9d572d8d396dd34ed70375ede92bb683bf8fed3bef638a5493e0e23",
+      "unidades": 89
+    }
+  ],
+  "semilla": 20261129,
+  "por_estrato": 5,
+  "reemplazos": [
+    {
+      "id_muestra": "P05",
+      "estrato": "CO-DBA",
+      "retirada": "CO-DBA-CN:G9.D3.E3",
+      "motivo": "su texto se vio al escribir el libro de códigos",
+      "entra": "CO-DBA-CN:G9.D3.E2"
+    },
+    {
+      "id_muestra": "P05",
+      "estrato": "CO-DBA",
+      "retirada": "CO-DBA-CN:G9.D3.E2",
+      "motivo": "era la siguiente del sorteo, pero es un ejemplo del libro",
+      "entra": "CO-DBA-CN:G9.D5.E3"
+    }
+  ],
+  "unidades": 35,
+  "por_documento": {
+    "CO-DBA-CN": 5,
+    "CO-EBC-2004": 4,
+    "CO-ICFES-MR-CN-S11": 1,
+    "OCDE-PISA2025-MARCO": 5,
+    "PE-PCS-2016": 5,
+    "AR-NAP-CB": 2,
+    "AR-NAP-CO": 3,
+    "MX-PSINT-F6": 4,
+    "MX-MCCEMS-CNEYT-2025": 1,
+    "BR-BNCC-EF-2018": 3,
+    "BR-BNCC-EM-2018": 2
+  },
+  "muestra": [
+    {
+      "id_muestra": "P01",
+      "estrato": "CO-DBA",
+      "id_unidad": "CO-DBA-CN:G10.D3.E1",
+      "id_texto": "T-e09126c0ad95",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P02",
+      "estrato": "CO-DBA",
+      "id_unidad": "CO-DBA-CN:G8.D2.E4",
+      "id_texto": "T-11abeb4e23c5",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P03",
+      "estrato": "CO-DBA",
+      "id_unidad": "CO-DBA-CN:G8.D4.E4",
+      "id_texto": "T-34ffd81d5754",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P04",
+      "estrato": "CO-DBA",
+      "id_unidad": "CO-DBA-CN:G7.D2.E3",
+      "id_texto": "T-903c945eec3b",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P05",
+      "estrato": "CO-DBA",
+      "id_unidad": "CO-DBA-CN:G9.D5.E3",
+      "id_texto": "T-9ebbebc7f692",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P06",
+      "estrato": "CO-EBC-ICFES",
+      "id_unidad": "CO-EBC-2004:G6-7.desarrollo_compromisos.8",
+      "id_texto": "T-0821ee1d1d75",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P07",
+      "estrato": "CO-EBC-ICFES",
+      "id_unidad": "CO-EBC-2004:G10-11.entorno_fisico.15",
+      "id_texto": "T-63dee0eb2390",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P08",
+      "estrato": "CO-EBC-ICFES",
+      "id_unidad": "CO-ICFES-MR-CN-S11:E3.1",
+      "id_texto": "T-a227ab4e9d9a",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P09",
+      "estrato": "CO-EBC-ICFES",
+      "id_unidad": "CO-EBC-2004:G6-7.entorno_fisico.7",
+      "id_texto": "T-4864ccfa6150",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P10",
+      "estrato": "CO-EBC-ICFES",
+      "id_unidad": "CO-EBC-2004:G8-9.entorno_vivo.2",
+      "id_texto": "T-c80aca729c9c",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P11",
+      "estrato": "PISA",
+      "id_unidad": "OCDE-PISA2025-MARCO:C2.1",
+      "id_texto": "T-2ead5cdac25f",
+      "idioma": "en"
+    },
+    {
+      "id_muestra": "P12",
+      "estrato": "PISA",
+      "id_unidad": "OCDE-PISA2025-MARCO:C3.4",
+      "id_texto": "T-53039256a1f6",
+      "idioma": "en"
+    },
+    {
+      "id_muestra": "P13",
+      "estrato": "PISA",
+      "id_unidad": "OCDE-PISA2025-MARCO:C1.6",
+      "id_texto": "T-651133e825d9",
+      "idioma": "en"
+    },
+    {
+      "id_muestra": "P14",
+      "estrato": "PISA",
+      "id_unidad": "OCDE-PISA2025-MARCO:C3.3",
+      "id_texto": "T-eb34f302c7ea",
+      "idioma": "en"
+    },
+    {
+      "id_muestra": "P15",
+      "estrato": "PISA",
+      "id_unidad": "OCDE-PISA2025-MARCO:C1.4",
+      "id_texto": "T-2aaebb64dee7",
+      "idioma": "en"
+    },
+    {
+      "id_muestra": "P16",
+      "estrato": "PE",
+      "id_unidad": "PE-PCS-2016:S2.indaga.2",
+      "id_texto": "T-611b6fa72afc",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P17",
+      "estrato": "PE",
+      "id_unidad": "PE-PCS-2016:S5.explica.4",
+      "id_texto": "T-ec99662533de",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P18",
+      "estrato": "PE",
+      "id_unidad": "PE-PCS-2016:S3.disena.2",
+      "id_texto": "T-377df80684e4",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P19",
+      "estrato": "PE",
+      "id_unidad": "PE-PCS-2016:S2.explica.11",
+      "id_texto": "T-a6eec5c4462c",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P20",
+      "estrato": "PE",
+      "id_unidad": "PE-PCS-2016:S2.explica.10",
+      "id_texto": "T-cc68511476c3",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P21",
+      "estrato": "AR",
+      "id_unidad": "AR-NAP-CB:G8.tierra_universo.2",
+      "id_texto": "T-1ecc4e751082",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P22",
+      "estrato": "AR",
+      "id_unidad": "AR-NAP-CB:G9.materiales.7",
+      "id_texto": "T-db3020011264",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P23",
+      "estrato": "AR",
+      "id_unidad": "AR-NAP-CO:general.3",
+      "id_texto": "T-41cdb29d55ca",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P24",
+      "estrato": "AR",
+      "id_unidad": "AR-NAP-CO:general.2",
+      "id_texto": "T-5e39b15d7992",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P25",
+      "estrato": "AR",
+      "id_unidad": "AR-NAP-CO:general.1",
+      "id_texto": "T-5e317e179ae7",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P26",
+      "estrato": "MX",
+      "id_unidad": "MX-PSINT-F6:G1.10",
+      "id_texto": "T-9d1fc4c8407f",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P27",
+      "estrato": "MX",
+      "id_unidad": "MX-PSINT-F6:G3.16",
+      "id_texto": "T-8b315005ca6b",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P28",
+      "estrato": "MX",
+      "id_unidad": "MX-PSINT-F6:G1.7",
+      "id_texto": "T-fa33c1f67612",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P29",
+      "estrato": "MX",
+      "id_unidad": "MX-MCCEMS-CNEYT-2025:S5.5",
+      "id_texto": "T-8142c1ce1523",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P30",
+      "estrato": "MX",
+      "id_unidad": "MX-PSINT-F6:G3.30",
+      "id_texto": "T-6ad3753b0aec",
+      "idioma": "es"
+    },
+    {
+      "id_muestra": "P31",
+      "estrato": "BR",
+      "id_unidad": "BR-BNCC-EF-2018:EF09CI02",
+      "id_texto": "T-672575af8be2",
+      "idioma": "pt"
+    },
+    {
+      "id_muestra": "P32",
+      "estrato": "BR",
+      "id_unidad": "BR-BNCC-EF-2018:EF08CI09",
+      "id_texto": "T-40432a5fb943",
+      "idioma": "pt"
+    },
+    {
+      "id_muestra": "P33",
+      "estrato": "BR",
+      "id_unidad": "BR-BNCC-EM-2018:EM13CNT101",
+      "id_texto": "T-5df9a83f8a32",
+      "idioma": "pt"
+    },
+    {
+      "id_muestra": "P34",
+      "estrato": "BR",
+      "id_unidad": "BR-BNCC-EM-2018:EM13CNT207",
+      "id_texto": "T-91d4592283d6",
+      "idioma": "pt"
+    },
+    {
+      "id_muestra": "P35",
+      "estrato": "BR",
+      "id_unidad": "BR-BNCC-EF-2018:EF08CI03",
+      "id_texto": "T-f6860c5f6ea7",
+      "idioma": "pt"
+    }
+  ],
+  "salida_datos": "data/processed/curriculo/muestra_piloto_09_v4.jsonl",
+  "salida_datos_sha256": "ea869110af7825dae4233766abd762c1e62e1fabaa6fa0b2d0b6811a3963b6b0"
+}
