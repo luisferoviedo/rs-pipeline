@@ -1,0 +1,558 @@
+# Libro de códigos 09: codificación de enunciados curriculares (Bloque 9; D56, D60, D61).
+# Reglas aprobadas por Luis Fer (D61 y su adenda); definiciones cotejadas, por aprobar. Texto de los criterios: criterios_v1.yaml.
+version: 09_v3
+decision: D61
+estado: 'borrador 09_v3: pendiente de aprobación; los puntos por confirmar están en D61'
+fuente_criterios:
+  archivo: config/criterios_v1.yaml
+  sha256: 798e93c1f20bfd9353bf12fb38cc4466ccd9aac55baf3f565ec31f811a05805a
+fuentes_competencias:
+  icfes:
+    archivo: data/raw/curriculo/CO-ICFES-MR-CN-S11.pdf
+    sha256: 43d2fa40ece6c486fe18a8139d0b0c506fef37294eaa63d024ea12948c9ab367
+    paginas_pdf:
+    - 28
+    - 29
+  pisa:
+    archivo: data/raw/curriculo/86c36975-en.pdf
+    sha256: 5b50212929d3fe97c7226e9180a7349a3b619d416e3a5424c327a59e2d33898f
+    paginas_pdf:
+    - 34
+    - 36
+    nota: Se citan el título y la entrada de cada recuadro, no sus viñetas, que son las 15 unidades de PISA. Los
+      ítems de «cuenta» las resumen en español.
+limitaciones:
+- Las 15 unidades de PISA no ponen a prueba el código de competencia PISA, porque son los descriptores que lo
+  definen; sí sirven para la competencia ICFES, C03, C05 y C08 (D61).
+campos_registro:
+- competencia_icfes
+- competencia_pisa
+- C03
+- C05
+- C08
+no_aplica_en_curriculo:
+- C01
+- C02
+- C04
+- C06
+- C07
+- C09
+campos_unidad:
+- id_texto
+- idioma
+- texto
+campos_excluidos:
+  id_unidad: lleva el nombre de la competencia o la columna del documento (sesga el código)
+  documento_y_pais: no deben cambiar el código
+  competencia_declarada: es la respuesta oficial en ICFES, PISA, Perú y Brasil
+  contexto: columna, DBA, estándar, eje, unidad temática, contenido, ejemplo, grado
+  texto_es: PISA y Brasil se codifican sobre el original (D61)
+escala:
+  0: El enunciado no exige el componente, o hay duda.
+  1: El enunciado exige explícitamente al estudiante una acción de la lista «cuenta».
+reglas:
+- Se codifica solo el texto de la unidad. No se completa con el contexto, el documento ni conocimiento propio.
+- Cada texto distinto se codifica una vez y su código se replica a todas sus unidades (D61).
+- PISA (inglés) y Brasil (portugués) se codifican sobre el original; la traducción se hace solo al reportar (D61).
+- 'En cada texto se registran los cinco códigos, siempre: competencia ICFES, competencia PISA, C03, C05 y C08, cada
+  uno con una justificación de una línea que cite las palabras del enunciado en que se apoya.'
+- '«Exige» quiere decir que el enunciado pide que el propio estudiante haga la acción. Vale cualquier forma gramatical:
+  verbo («Registro», «Obtiene», «Planejar») o sustantivo de acción («El registro de…», «La formulación de…», como
+  en Argentina).'
+- La acción pedida como medio también se exige («mediante actividades experimentales», «procedimientos en los que
+  modifica variables»), si el que la hace es el estudiante. No se exige si es impersonal o de otros («experimentos
+  en los que se observa…»).
+- Las acciones unidas por «o», «e» o «e/ou» cuentan cada una. Un medio opcional («com ou sem o uso de…») no cuenta.
+- 'Planear no es hacer: diseñar, proponer o seleccionar un procedimiento no exige la acción que ese procedimiento
+  describe, salvo que el mismo texto pida además ejecutarlo.'
+- En C03, C05 y C08, ante duda entre 0 y 1, el 0.
+- 'Los tres criterios se deciden por separado: un texto puede tener 1 en varios o en ninguno.'
+competencias:
+  regla_principal:
+  - 'Se asigna una sola competencia en cada marco: la del desempeño que el enunciado exige.'
+  - Si el texto pide varias acciones de competencias distintas, gana la que reúna más acciones. En empate, la de
+    la primera acción del texto.
+  - Proponer, construir o probar una solución tecnológica es uso comprensivo en ICFES y 1 en PISA, salvo que las
+    demás acciones del texto pesen más.
+  - '«Ninguna» es para enunciados sin desempeño científico: actitudes, valores, hábitos, cuidado, convivencia o
+    trabajo en grupo. No se usa por duda entre dos competencias: ahí se aplican las dos reglas anteriores.'
+  - 'La columna o el título no deciden: un enunciado de «compromisos» que pida informarse, analizar o argumentar
+    recibe competencia.'
+  icfes:
+    valores:
+    - uso_comprensivo
+    - explicacion_fenomenos
+    - indagacion
+    - ninguna
+    uso_comprensivo:
+      definicion: Capacidad de comprender y usar nociones, conceptos y teorías de las ciencias naturales en la solución
+        de problemas, y de establecer relaciones entre ellos o con fenómenos que se observan con frecuencia.
+      cita:
+      - pagina_pdf: 28
+        texto: Uso comprensivo del conocimiento científico. Es la capacidad de comprender y usar nociones, conceptos
+          y teorías de las ciencias naturales en la solución de problemas, y de establecer relaciones entre ellos
+          o con fenómenos que se observan con frecuencia.
+      - pagina_pdf: 28
+        texto: Involucran el reconocimiento, la diferenciación, la comparación a partir del establecimiento de relaciones
+          entre nociones, conceptos y elementos propios de la disciplina.
+      cuenta:
+      - Reconoce, diferencia, compara o relaciona nociones, conceptos y fenómenos.
+      - Identifica, describe o clasifica conceptos y fenómenos.
+      - Usa un concepto o una ley para resolver un problema o calcular.
+      - Propone o construye una solución tecnológica o una acción usando conocimiento científico.
+      no_cuenta:
+      - Pide explicar por qué ocurre algo (explicación de fenómenos).
+      - Pide preguntar, predecir, experimentar, medir, buscar información o interpretar datos (indagación).
+      - Busca regularidades, patrones o relaciones de causa y efecto en datos u observaciones (indagación).
+      fuera_de_la_fuente:
+      - '«Identifica, describe o clasifica»: lectura de «reconocimiento» y «diferenciación».'
+      - '«Solución tecnológica o acción»: decisión 6 de D61.'
+      ejemplos:
+        si:
+        - id_unidad: CO-EBC-2004:G6-7.entorno_fisico.10
+          texto: Relaciono energía y movimiento.
+        - id_unidad: CO-DBA-CN:G8.D4.E1
+          texto: Relaciona los fenómenos homeostáticos de los organismos con el funcionamiento de órganos y sistemas.
+        'no':
+        - id_unidad: PE-PCS-2016:S5.explica.9
+          texto: Explica que las enfermedades genéticas tienen su origen en anomalías en el ADN que pueden afectar
+            la funcionalidad de genes específicos o su regulación.
+          corresponde: explicacion_fenomenos
+          razon: pide explicar el origen de un fenómeno, no solo reconocerlo.
+    explicacion_fenomenos:
+      definicion: Capacidad de construir explicaciones, de comprender los argumentos y modelos que expliquen fenómenos,
+        y de establecer la validez o coherencia de una afirmación o de un argumento relacionado con un fenómeno
+        o problema científico.
+      cita:
+      - pagina_pdf: 28
+        texto: Explicación de fenómenos. Es la capacidad de construir explicaciones, de comprender los argumentos
+          y modelos que expliquen fenómenos, y de establecer la validez o coherencia de una afirmación o de un argumento
+          relacionado con un fenómeno o problema científico.
+      - pagina_pdf: 29
+        texto: preguntas que permitan seleccionar la explicación más adecuada para dar razón de un fenómeno o un
+          problema, deducir la validez de un argumento a partir de los referentes conceptuales y la comprensión
+          y uso de modelos que representan fenómenos o teorías científicas.
+      cuenta:
+      - Explica, justifica, argumenta o da razón de un fenómeno.
+      - Comprende o usa un modelo que representa un fenómeno o una teoría.
+      - Construye o evalúa un modelo para explicar.
+      - Establece la validez o coherencia de una afirmación o un argumento sobre un fenómeno.
+      no_cuenta:
+      - Solo nombra, describe o relaciona sin pedir razones (uso comprensivo).
+      - La explicación sale de un proceso de indagación que el texto pide y que reúne más acciones (indagación).
+      fuera_de_la_fuente:
+      - '«Construye o evalúa un modelo»: la fuente habla de comprender y usar modelos.'
+      ejemplos:
+        si:
+        - id_unidad: PE-PCS-2016:S5.explica.9
+          texto: Explica que las enfermedades genéticas tienen su origen en anomalías en el ADN que pueden afectar
+            la funcionalidad de genes específicos o su regulación.
+        - id_unidad: CO-EBC-2004:G6-7.entorno_vivo.11
+          texto: Propongo explicaciones sobre la diversidad biológica teniendo en cuenta el movimiento de placas
+            tectónicas y las características climáticas.
+        'no':
+        - id_unidad: CO-EBC-2004:G6-7.entorno_fisico.10
+          texto: Relaciono energía y movimiento.
+          corresponde: uso_comprensivo
+          razon: relaciona dos conceptos sin pedir una explicación.
+    indagacion:
+      definicion: Capacidad para plantear preguntas y procedimientos adecuados y para buscar, seleccionar, organizar
+        e interpretar información relevante para dar respuesta a esas preguntas o para proponer otras nuevas.
+      cita:
+      - pagina_pdf: 29
+        texto: Indagación. Es la capacidad para plantear preguntas y procedimientos adecuados y para buscar, seleccionar,
+          organizar e interpretar información relevante para dar respuesta a esas preguntas o para proponer otras
+          nuevas.
+      - pagina_pdf: 29
+        texto: este proceso puede implicar, entre otras cosas, observar detenidamente una situación, buscar relaciones,
+          hacer predicciones, interpretar o elaborar gráficas o tablas de datos para reconocer correlaciones, regularidades
+          y patrones.
+      - pagina_pdf: 29
+        texto: búsqueda y establecimiento de relaciones causa-efecto, regularidades y patrones, capacidad de hacer
+          predicciones, seleccionar procedimientos adecuados y organizar y analizar resultados, ya sea en gráficas
+          o tablas.
+      cuenta:
+      - Observa, pregunta o predice.
+      - Plantea o selecciona procedimientos.
+      - Busca, selecciona, organiza, analiza o interpreta información, datos o resultados; elabora gráficas o tablas.
+      - Busca regularidades, patrones o relaciones de causa y efecto en datos u observaciones.
+      - Formula hipótesis, hace experimentos, mide o saca conclusiones.
+      - Evalúa información o comunica el proceso de indagación.
+      no_cuenta:
+      - Usa un concepto o una ley sin preguntar, predecir ni trabajar con información o datos (uso comprensivo o
+        explicación).
+      fuera_de_la_fuente:
+      - '«Hipótesis, experimentos, medir y conclusiones»: no están en la definición; se leen como parte de sus procedimientos.'
+      - '«Evalúa información o comunica»: no están en la definición.'
+      ejemplos:
+        si:
+        - id_unidad: PE-PCS-2016:S1.indaga.1
+          texto: Formula preguntas acerca de las variables que influyen en un hecho, fenómeno u objeto natural o
+            tecnológico, y selecciona aquella que puede ser indagada científicamente. Plantea hipótesis en las que
+            establece relaciones de causalidad entre las variables.
+        - id_unidad: CO-EBC-2004:G6-7.me_aproximo.7
+          texto: Registro mis observaciones y resultados utilizando esquemas, gráficos y tablas.
+        - id_unidad: CO-DBA-CN:G9.D3.E2
+          texto: Predice qué ocurrirá con una solución si se modifica una variable como la temperatura, la presión
+            o las cantidades de soluto y solvente.
+        'no':
+        - id_unidad: CO-DBA-CN:G11.D3.E1
+          texto: Determina las corrientes y los voltajes en elementos resistivos de un circuito eléctrico utilizando
+            la ley de Ohm.
+          corresponde: uso_comprensivo
+          razon: aplica una ley para calcular; no plantea preguntas ni interpreta datos.
+    ninguna:
+      definicion: El enunciado no exige un desempeño científico.
+      cita: 'Sin cita: categoría propia de D61; el marco del ICFES no la define.'
+      ejemplos:
+        si:
+        - id_unidad: CO-EBC-2004:G6-7.desarrollo_compromisos.5
+          texto: Cumplo mi función cuando trabajo en grupo y respeto las funciones de las demás personas.
+        - id_unidad: CO-EBC-2004:G6-7.desarrollo_compromisos.11
+          texto: Respeto y cuido los seres vivos y los objetos de mi entorno.
+        'no':
+        - id_unidad: CO-EBC-2004:G10-11.desarrollo_compromisos.12
+          texto: Me informo sobre avances tecnológicos para discutir y asumir posturas fundamentadas sobre sus implicaciones
+            éticas.
+          corresponde: indagacion
+          razon: está en «compromisos», pero pide informarse para discutir y asumir posturas fundamentadas.
+  pisa:
+    valores:
+    - '1'
+    - '2'
+    - '3'
+    - ninguna
+    '1':
+      nombre: Explain phenomena scientifically
+      definicion: Producir y evaluar explicaciones y soluciones para fenómenos y problemas naturales y tecnológicos.
+      cita:
+      - pagina_pdf: 34
+        recuadro: '2.3'
+        texto: Explain phenomena scientifically
+      - pagina_pdf: 34
+        recuadro: '2.3'
+        texto: Produce and evaluate explanations and solutions for a range of natural and technological phenomena
+          and problems
+      cuenta:
+      - Recuerda y aplica conocimiento científico; describe, relaciona o explica.
+      - Usa distintas representaciones y pasa de una a otra.
+      - Identifica, construye o evalúa modelos.
+      - Hace y justifica predicciones o soluciones; reconoce o formula hipótesis explicativas.
+      - Explica las implicaciones del conocimiento científico para la sociedad.
+      no_cuenta:
+      - El desempeño es preguntar, diseñar, investigar o interpretar datos (2).
+      - El desempeño es evaluar información o argumentar una decisión (3).
+      fuera_de_la_fuente:
+      - '«Describe, relaciona o explica»: lectura del título y de la primera viñeta del recuadro.'
+      - 'Solución tecnológica construida o probada: decisión 6 de D61.'
+      ejemplos:
+        si:
+        - id_unidad: PE-PCS-2016:S5.explica.9
+          texto: Explica que las enfermedades genéticas tienen su origen en anomalías en el ADN que pueden afectar
+            la funcionalidad de genes específicos o su regulación.
+        - id_unidad: CO-DBA-CN:G9.D3.E2
+          texto: Predice qué ocurrirá con una solución si se modifica una variable como la temperatura, la presión
+            o las cantidades de soluto y solvente.
+        'no':
+        - id_unidad: CO-EBC-2004:G6-7.me_aproximo.12
+          texto: Evalúo la calidad de la información, escojo la pertinente y doy el crédito correspondiente.
+          corresponde: '3'
+          razon: pide evaluar la calidad de la información.
+    '2':
+      nombre: Construct and evaluate designs for scientific enquiry and interpret scientific data and evidence critically
+      definicion: Construir y evaluar investigaciones científicas y formas de abordar preguntas científicamente,
+        e interpretar los datos.
+      cita:
+      - pagina_pdf: 34
+        recuadro: '2.4'
+        texto: Construct and evaluate designs for scientific enquiry and interpret scientific data and evidence
+          critically
+      - pagina_pdf: 34
+        recuadro: '2.4'
+        texto: Construct and evaluate scientific investigations, ways of addressing questions scientifically and
+          interpret the data
+      cuenta:
+      - Identifica o formula la pregunta de una investigación.
+      - Propone o evalúa un diseño experimental.
+      - Interpreta datos en distintas representaciones, saca conclusiones de ellos y valora su alcance.
+      - Representa o transforma datos.
+      - Ejecuta una investigación o un experimento; mide y registra datos.
+      no_cuenta:
+      - Formula una explicación o una predicción sin pedir investigarla (1).
+      - Evalúa fuentes o argumenta una decisión (3).
+      fuera_de_la_fuente:
+      - '«Formula» la pregunta: el recuadro dice identificarla.'
+      - '«Representa o transforma datos»: no está en el título ni en la entrada del recuadro.'
+      - '«Ejecuta, mide y registra»: decisión 8 de D61.'
+      ejemplos:
+        si:
+        - id_unidad: PE-PCS-2016:S1.indaga.2
+          texto: Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente
+            y controlar aspectos que modifican la experimentación. Selecciona herramientas, materiales e instrumentos
+            para recoger datos cualitativos/cuantitativos. Prevé el tiempo y las medidas de seguridad personal y
+            del lugar de trabajo.
+        - id_unidad: CO-EBC-2004:G6-7.me_aproximo.7
+          texto: Registro mis observaciones y resultados utilizando esquemas, gráficos y tablas.
+        'no':
+        - id_unidad: CO-DBA-CN:G9.D3.E2
+          texto: Predice qué ocurrirá con una solución si se modifica una variable como la temperatura, la presión
+            o las cantidades de soluto y solvente.
+          corresponde: '1'
+          razon: pide predecir desde el conocimiento, sin investigar.
+    '3':
+      nombre: Research, evaluate and use scientific information for decision making and action
+      definicion: Investigar y evaluar afirmaciones y argumentos científicos en distintas representaciones y sacar
+        conclusiones apropiadas, para decidir y actuar.
+      cita:
+      - pagina_pdf: 36
+        recuadro: '2.5'
+        texto: Research, evaluate and use scientific information for decision making and action
+      - pagina_pdf: 36
+        recuadro: '2.5'
+        texto: Research and evaluate scientific claims and arguments in a variety of representations and draw appropriate
+          conclusions
+      cuenta:
+      - Busca, evalúa o comunica fuentes e información.
+      - Distingue afirmaciones con respaldo de opiniones, o critica fallas de un argumento.
+      - Construye un argumento para sostener una conclusión a partir de datos.
+      - Justifica con argumentos científicos una decisión o una postura, personal o colectiva.
+      no_cuenta:
+      - Propone una solución sin pedir información ni argumentos (1).
+      - Una decisión, un hábito o una actitud sin información ni argumento (ninguna).
+      fuera_de_la_fuente:
+      - '«Postura»: el recuadro habla de decisiones.'
+      ejemplos:
+        si:
+        - id_unidad: CO-EBC-2004:G6-7.me_aproximo.12
+          texto: Evalúo la calidad de la información, escojo la pertinente y doy el crédito correspondiente.
+        - id_unidad: CO-EBC-2004:G8-9.ciencia_tecnologia_sociedad.2
+          texto: Argumento las ventajas y desventajas de la manipulación genética.
+        'no':
+        - id_unidad: CO-EBC-2004:G6-7.desarrollo_compromisos.10
+          texto: Tomo decisiones sobre alimentación y práctica de ejercicio que favorezcan mi salud.
+          corresponde: ninguna
+          razon: es una decisión de hábito; no pide información ni argumentos.
+    ninguna:
+      definicion: El enunciado no exige un desempeño científico.
+      cita: 'Sin cita: categoría propia de D61; el marco de PISA no la define.'
+      ejemplos:
+        si:
+        - id_unidad: CO-EBC-2004:G6-7.desarrollo_compromisos.5
+          texto: Cumplo mi función cuando trabajo en grupo y respeto las funciones de las demás personas.
+        - id_unidad: CO-EBC-2004:G6-7.desarrollo_compromisos.11
+          texto: Respeto y cuido los seres vivos y los objetos de mi entorno.
+        'no':
+        - id_unidad: CO-EBC-2004:G10-11.desarrollo_compromisos.12
+          texto: Me informo sobre avances tecnológicos para discutir y asumir posturas fundamentadas sobre sus implicaciones
+            éticas.
+          corresponde: '3'
+          razon: pide informarse y asumir posturas fundamentadas.
+criterios:
+- id: C03
+  dimension: Interactividad y manipulación experimental en entornos de simulación.
+  criterio_corto: Manipulación de variables y exploración experimental interactiva.
+  enunciado: El laboratorio virtual debe permitir que el estudiante manipule variables independientes, modifique
+    las condiciones de los sistemas simulados, utilice instrumentos virtuales y observe los cambios producidos en
+    los fenómenos estudiados, facilitando la exploración de relaciones entre variables, la formulación de predicciones
+    y la comprensión de procesos científicos.
+  estado: lista nueva (D52 y D53 no definieron C03), aprobada en D61 y ajustada en su adenda
+  exige: El estudiante interviene sobre un fenómeno o un sistema, real o simulado.
+  cuenta:
+  - Manipula, modifica o controla variables o condiciones.
+  - Experimenta, o realiza experimentos o actividades experimentales, aunque no nombre variables, si es el estudiante
+    quien experimenta.
+  - Hace u opera una simulación, física o virtual.
+  - Prueba y ajusta un prototipo, un montaje o una solución que construye (ajustar es modificar variables).
+  no_cuenta:
+  - Solo observa, describe o explica un fenómeno.
+  - Solo diseña, propone o planea el procedimiento o el montaje.
+  - Solo construye un prototipo, un montaje, un circuito o un dispositivo, sin probarlo y ajustarlo.
+  - Predice qué pasaría al cambiar una variable, sin cambiarla.
+  - Identifica o analiza variables sin modificarlas.
+  - Interpreta experimentos que el texto no dice que el estudiante haga.
+  - Solo mide con un instrumento (va a C05).
+  - «Verifico el efecto de…» sin decir que el estudiante cambia algo o experimenta.
+  - Construye explicaciones, argumentos, nociones o modelos conceptuales.
+  ejemplos:
+    1:
+    - id_unidad: CO-DBA-CN:G9.D3.E1
+      texto: Explica qué factores afectan la formación de soluciones a partir de resultados obtenidos en procedimientos
+        de preparación de soluciones de distinto tipo (insaturadas, saturadas y sobresaturadas) en los que modifica
+        variables (temperatura, presión, cantidad de soluto y disolvente)
+      razon: «en los que modifica variables».
+    - id_unidad: CO-EBC-2004:G6-7.me_aproximo.5
+      texto: Diseño y realizo experimentos y verifico el efecto de modificar diversas variables para dar respuesta
+        a preguntas.
+      razon: «realizo experimentos» y el efecto de modificar variables.
+    - id_unidad: MX-PSINT-F6:G2.20
+      texto: Experimenta e interpreta algunas manifestaciones y aplicaciones de la electricidad e identifica los
+        cuidados que requiere su uso al revisar protocolos de seguridad.
+      razon: «Experimenta».
+    - id_unidad: PE-PCS-2016:S1.disena.3
+      texto: Ejecuta la secuencia de pasos de su alternativa de solución manipulando materiales, herramientas e
+        instrumentos, considerando normas de seguridad. Verifica el funcionamiento de cada parte o etapa de la solución
+        tecnológica, detecta errores en los procedimientos o en la selección de materiales, y realiza ajustes o
+        cambios según los requerimientos establecidos.
+      razon: verifica el funcionamiento de su solución y «realiza ajustes o cambios».
+    0:
+    - id_unidad: BR-BNCC-EF-2018:EF08CI02
+      texto: Construir circuitos elétricos com pilha/bateria, fios e lâmpada ou outros dispositivos e compará-los
+        a circuitos elétricos residenciais.
+      razon: construye circuitos y los compara; no los prueba ni los ajusta.
+    - id_unidad: PE-PCS-2016:S1.indaga.2
+      texto: Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente
+        y controlar aspectos que modifican la experimentación. Selecciona herramientas, materiales e instrumentos
+        para recoger datos cualitativos/cuantitativos. Prevé el tiempo y las medidas de seguridad personal y del
+        lugar de trabajo.
+      razon: propone el procedimiento para manipular; no lo ejecuta.
+    - id_unidad: CO-DBA-CN:G9.D3.E2
+      texto: Predice qué ocurrirá con una solución si se modifica una variable como la temperatura, la presión o
+        las cantidades de soluto y solvente.
+      razon: predice el efecto de modificar una variable sin modificarla.
+    - id_unidad: CO-DBA-CN:G6.D2.E1
+      texto: Interpreta los resultados de experimentos en los que se observa la influencia de la variación de la
+        temperatura (T) y la presión (P) en los cambios de estado de un grupo de sustancias, representándolos mediante
+        el uso de gráficos y tablas.
+      razon: interpreta experimentos «en los que se observa»; no dice que los haga.
+    - id_unidad: CO-EBC-2004:G10-11.me_aproximo.5
+      texto: Realizo mediciones con instrumentos y equipos adecuados.
+      razon: solo mide.
+    - id_unidad: CO-EBC-2004:G10-11.entorno_fisico.6
+      texto: Verifico el efecto de presión y temperatura en los cambios químicos.
+      razon: verifica un efecto sin decir que cambie algo.
+- id: C05
+  dimension: Desarrollo de habilidades científicas mediante la experimentación virtual.
+  criterio_corto: Desarrollo de habilidades de medición, análisis e interpretación experimental.
+  enunciado: El laboratorio virtual debe proporcionar herramientas y escenarios que permitan al estudiante ejecutar
+    procedimientos experimentales, utilizar instrumentos de medición, recolectar y procesar datos, representar resultados
+    e interpretar fenómenos científicos para construir explicaciones sustentadas en evidencias.
+  estado: lista del libro v3 (D52, D53) adaptada; ampliada en la adenda a D61
+  exige: El estudiante mide, registra, representa, analiza o interpreta datos, los haya producido quien sea.
+  cuenta:
+  - Mide con un instrumento, real o virtual.
+  - Registra datos u observaciones, en tablas, esquemas, gráficas o informes.
+  - Representa datos en tablas, gráficas u otras formas.
+  - Analiza o interpreta datos o resultados, propios o ajenos.
+  - Calcula o concluye a partir de datos o resultados que el texto menciona.
+  no_cuenta:
+  - Solo manipula, experimenta u observa, sin mención de datos, resultados ni registro.
+  - Explica, concluye o argumenta con lo observado o con información, sin mención de datos.
+  - Aplica una ecuación o una ley para calcular, sin datos mencionados.
+  - Representa o grafica magnitudes, relaciones o modelos, sin mención de datos.
+  - Conoce instrumentos, unidades o conversiones, sin medir.
+  - Solo diseña o propone cómo medir o qué instrumentos usar.
+  ejemplos:
+    1:
+    - id_unidad: CO-EBC-2004:G6-7.me_aproximo.7
+      texto: Registro mis observaciones y resultados utilizando esquemas, gráficos y tablas.
+      razon: registra observaciones y resultados en gráficos y tablas.
+    - id_unidad: CO-EBC-2004:G10-11.me_aproximo.5
+      texto: Realizo mediciones con instrumentos y equipos adecuados.
+      razon: mide con instrumentos.
+    - id_unidad: BR-BNCC-EF-2018:EF08CI04
+      texto: Calcular o consumo de eletrodomésticos a partir dos dados de potência (descritos no próprio equipamento)
+        e tempo médio de uso para avaliar o impacto de cada equipamento no consumo doméstico mensal.
+      razon: calcula «a partir dos dados» de potencia y tiempo de uso.
+    - id_unidad: PE-PCS-2016:S1.indaga.4
+      texto: Compara los datos obtenidos (cualitativos y cuantitativos) para establecer relaciones de causalidad,
+        correspondencia, equivalencia, pertenencia, similitud, diferencia u otros; contrasta los resultados con
+        su hipótesis e información científica para confirmar o refutar su hipótesis, y elabora conclusiones.
+      razon: compara «los datos obtenidos» y concluye.
+    - id_unidad: CO-DBA-CN:G6.D2.E1
+      texto: Interpreta los resultados de experimentos en los que se observa la influencia de la variación de la
+        temperatura (T) y la presión (P) en los cambios de estado de un grupo de sustancias, representándolos mediante
+        el uso de gráficos y tablas.
+      razon: interpreta y representa resultados de experimentos, aunque no sean suyos.
+    0:
+    - id_unidad: MX-PSINT-F6:G2.20
+      texto: Experimenta e interpreta algunas manifestaciones y aplicaciones de la electricidad e identifica los
+        cuidados que requiere su uso al revisar protocolos de seguridad.
+      razon: experimenta e interpreta un comportamiento; no menciona datos.
+    - id_unidad: AR-NAP-CB:general.7
+      texto: La elaboración de conclusiones a partir de las observaciones realizadas o de la información disponible,
+        dando explicaciones o interpretando un fenómeno a partir de un modelo científico pertinente.
+      razon: concluye de observaciones o información; no menciona datos.
+    - id_unidad: CO-DBA-CN:G11.D3.E1
+      texto: Determina las corrientes y los voltajes en elementos resistivos de un circuito eléctrico utilizando
+        la ley de Ohm.
+      razon: calcula con la ley de Ohm; no menciona datos.
+    - id_unidad: MX-PSINT-F6:G2.5
+      texto: Conoce los instrumentos de medición y realiza conversiones con los múltiplos y submúltiplos al referirse
+        a una magnitud.
+      razon: conoce instrumentos y convierte unidades; no mide.
+    - id_unidad: PE-PCS-2016:S1.indaga.2
+      texto: Propone procedimientos para observar, manipular la variable independiente, medir la variable dependiente
+        y controlar aspectos que modifican la experimentación. Selecciona herramientas, materiales e instrumentos
+        para recoger datos cualitativos/cuantitativos. Prevé el tiempo y las medidas de seguridad personal y del
+        lugar de trabajo.
+      razon: propone cómo medir y recoger datos; no lo hace.
+- id: C08
+  dimension: Contraste de resultados y validación del aprendizaje mediante la simulación.
+  criterio_corto: Verificación y contraste de resultados mediante representaciones experimentales.
+  enunciado: El laboratorio virtual debe permitir contrastar los resultados obtenidos por los estudiantes con representaciones,
+    respuestas y soluciones de referencia, facilitando la verificación de procedimientos, la identificación de errores
+    conceptuales y la autorregulación del aprendizaje mediante la interpretación de resultados y el diálogo pedagógico.
+  estado: lista del libro v3 (D52, D53) adaptada, aprobada en D61
+  exige: El estudiante contrasta algo suyo (resultado, predicción, hipótesis, respuesta, solución o cálculo) con
+    una referencia, o comprueba una ley, una relación o un resultado esperado.
+  cuenta:
+  - Predice y luego compara con lo observado.
+  - Contrasta o confirma una hipótesis, o lo esperado con lo obtenido.
+  - Compara su resultado, conclusión o respuesta con la teoría, un valor de referencia, evidencias o fuentes científicas.
+  - Compara su cálculo o su modelo con una simulación o con el montaje real.
+  - Verifica una ley, una relación entre variables, una hipótesis o una predicción.
+  - Comprueba su solución frente a requisitos que el texto menciona.
+  no_cuenta:
+  - Solo predice o formula hipótesis.
+  - Observa un fenómeno o un principio sin compararlo con nada.
+  - Compara objetos, fenómenos, organismos, teorías o modelos entre sí, sin un resultado o hipótesis propios.
+  - Compara solo con compañeros u otras personas (es diálogo entre pares, C04).
+  - «Verifico» sobre un proceso, una propiedad, un método, una utilidad, un efecto o una diferencia, sin nombrar
+    ley, relación, hipótesis ni predicción.
+  - Comprueba un funcionamiento sin nombrar la referencia.
+  - Que el docente corrija (C04).
+  ejemplos:
+    1:
+    - id_unidad: PE-PCS-2016:S1.indaga.4
+      texto: Compara los datos obtenidos (cualitativos y cuantitativos) para establecer relaciones de causalidad,
+        correspondencia, equivalencia, pertenencia, similitud, diferencia u otros; contrasta los resultados con
+        su hipótesis e información científica para confirmar o refutar su hipótesis, y elabora conclusiones.
+      razon: contrasta resultados con su hipótesis e información científica.
+    - id_unidad: MX-PSINT-F6:G1.20
+      texto: Describe las características generales de las bacterias y los virus; formula hipótesis en torno al
+        por qué de la rápida propagación de las enfermedades infecciosas que causan, y las contrasta con evidencias
+        reportadas en fuentes con sustento científico.
+      razon: contrasta sus hipótesis con evidencias de fuentes.
+    - id_unidad: CO-EBC-2004:G6-7.me_aproximo.18
+      texto: Propongo respuestas a mis preguntas y las comparo con las de otras personas y con las de teorías científicas.
+      razon: compara sus respuestas con teorías científicas.
+    - id_unidad: CO-EBC-2004:G6-7.entorno_fisico.11
+      texto: Verifico relaciones entre distancia recorrida, velocidad y fuerza involucrada en diversos tipos de
+        movimiento.
+      razon: verifica relaciones entre variables.
+    - id_unidad: PE-PCS-2016:S1.disena.4
+      texto: Comprueba el funcionamiento de su solución tecnológica según los requerimientos establecidos. Explica
+        su construcción, y los cambios o ajustes realizados sobre la base de conocimientos científicos o en prácticas
+        locales, y determina el impacto ambiental durante su implementación y uso.
+      razon: comprueba su solución «según los requerimientos establecidos».
+    0:
+    - id_unidad: PE-PCS-2016:S1.indaga.1
+      texto: Formula preguntas acerca de las variables que influyen en un hecho, fenómeno u objeto natural o tecnológico,
+        y selecciona aquella que puede ser indagada científicamente. Plantea hipótesis en las que establece relaciones
+        de causalidad entre las variables.
+      razon: formula preguntas e hipótesis; no contrasta.
+    - id_unidad: BR-BNCC-EM-2018:EM13CNT301
+      texto: Construir questões, elaborar hipóteses, previsões e estimativas, empregar instrumentos de medição e
+        representar e interpretar modelos explicativos, dados e/ou resultados experimentais para construir, avaliar
+        e justificar conclusões no enfrentamento de situações-problema sob uma perspectiva científica.
+      razon: elabora hipótesis y justifica conclusiones; no pide contrastarlas.
+    - id_unidad: CO-EBC-2004:G8-9.entorno_vivo.15
+      texto: Comparo diferentes teorías sobre el origen de las especies.
+      razon: compara teorías entre sí.
+    - id_unidad: CO-EBC-2004:G8-9.entorno_fisico.3
+      texto: Verifico las diferencias entre cambios químicos y mezclas.
+      razon: verifica diferencias; no nombra ley, relación ni hipótesis.
+    - id_unidad: CO-EBC-2004:G6-7.desarrollo_compromisos.1
+      texto: Escucho activamente a mis compañeros y compañeras, reconozco otros puntos de vista, los comparo con
+        los míos y puedo modificar lo que pienso ante argumentos más sólidos.
+      razon: compara puntos de vista con sus compañeros.

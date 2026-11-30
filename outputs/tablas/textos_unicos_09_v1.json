@@ -1,0 +1,79 @@
+{
+  "decision": "D61",
+  "fecha": "2026-11-29",
+  "entradas": [
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_v2.jsonl",
+      "sha256": "71dfefe7351123926f49b00f60eb86a86e365fe435d7859816d02f0fa44dc881",
+      "unidades": 58
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_dba_v1.jsonl",
+      "sha256": "7f0979e9afe6d7906849c20b33d86aa5a732220d95fab47d13bab004beede0a7",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ebc_v1.jsonl",
+      "sha256": "38e57f2972d05a08a607f61b7491935d5e5bf4d1b69498624299ea0c9734fd32",
+      "unidades": 231
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_pe_v1.jsonl",
+      "sha256": "ab5578798d2a62946d4352da0472b558f252e43b60de8fb64133267b835fcfff",
+      "unidades": 107
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ar_v1.jsonl",
+      "sha256": "897d38fd1fb9515d15bea540e761d1b30ed7db4a8199e0dfe1604cb9999e48bf",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_mx_v1.jsonl",
+      "sha256": "2ca2cb1366967a989f7acd0e9e667ec9db200e3d1492475b95f239bd23c38591",
+      "unidades": 137
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_br_v1.jsonl",
+      "sha256": "f0943d97d9d572d8d396dd34ed70375ede92bb683bf8fed3bef638a5493e0e23",
+      "unidades": 89
+    }
+  ],
+  "normalizacion": "comillas tipográficas a rectas y espacios colapsados",
+  "unidades": 820,
+  "textos_unicos": 772,
+  "textos_en_mas_de_una_unidad": 33,
+  "unidades_por_texto": {
+    "1": 739,
+    "2": 18,
+    "3": 15
+  },
+  "textos_compartidos_entre_documentos": 0,
+  "por_estrato": {
+    "CO": {
+      "unidades": 373,
+      "textos_unicos": 333
+    },
+    "PISA": {
+      "unidades": 15,
+      "textos_unicos": 15
+    },
+    "PE": {
+      "unidades": 107,
+      "textos_unicos": 99
+    },
+    "AR": {
+      "unidades": 99,
+      "textos_unicos": 99
+    },
+    "MX": {
+      "unidades": 137,
+      "textos_unicos": 137
+    },
+    "BR": {
+      "unidades": 89,
+      "textos_unicos": 89
+    }
+  },
+  "salida_datos": "data/processed/curriculo/textos_unicos_09_v1.jsonl",
+  "salida_datos_sha256": "1e7c1c397006e343ae1b7eb2c4c11a523961cabcaf5c997c7b279b58050763de"
+}

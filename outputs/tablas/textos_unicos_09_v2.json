@@ -1,0 +1,130 @@
+{
+  "decision": "D61",
+  "fecha": "2026-11-29",
+  "entradas": [
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_v2.jsonl",
+      "sha256": "71dfefe7351123926f49b00f60eb86a86e365fe435d7859816d02f0fa44dc881",
+      "unidades": 58
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_dba_v1.jsonl",
+      "sha256": "7f0979e9afe6d7906849c20b33d86aa5a732220d95fab47d13bab004beede0a7",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ebc_v1.jsonl",
+      "sha256": "38e57f2972d05a08a607f61b7491935d5e5bf4d1b69498624299ea0c9734fd32",
+      "unidades": 231
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_pe_v1.jsonl",
+      "sha256": "ab5578798d2a62946d4352da0472b558f252e43b60de8fb64133267b835fcfff",
+      "unidades": 107
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ar_v1.jsonl",
+      "sha256": "897d38fd1fb9515d15bea540e761d1b30ed7db4a8199e0dfe1604cb9999e48bf",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_mx_v1.jsonl",
+      "sha256": "2ca2cb1366967a989f7acd0e9e667ec9db200e3d1492475b95f239bd23c38591",
+      "unidades": 137
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_br_v1.jsonl",
+      "sha256": "f0943d97d9d572d8d396dd34ed70375ede92bb683bf8fed3bef638a5493e0e23",
+      "unidades": 89
+    }
+  ],
+  "normalizacion": "comillas tipográficas a rectas y espacios colapsados",
+  "unidades": 820,
+  "textos_unicos": 772,
+  "textos_en_mas_de_una_unidad": 33,
+  "unidades_por_texto": {
+    "1": 739,
+    "2": 18,
+    "3": 15
+  },
+  "textos_compartidos_entre_documentos": 0,
+  "por_estrato": {
+    "CO-DBA": {
+      "unidades": 99,
+      "textos_unicos": 99
+    },
+    "CO-EBC-ICFES": {
+      "unidades": 274,
+      "textos_unicos": 234
+    },
+    "PISA": {
+      "unidades": 15,
+      "textos_unicos": 15
+    },
+    "PE": {
+      "unidades": 107,
+      "textos_unicos": 99
+    },
+    "AR": {
+      "unidades": 99,
+      "textos_unicos": 99
+    },
+    "MX": {
+      "unidades": 137,
+      "textos_unicos": 137
+    },
+    "BR": {
+      "unidades": 89,
+      "textos_unicos": 89
+    }
+  },
+  "libro": {
+    "archivo": "config/libro_codigos_09.yaml",
+    "version": "09_v2",
+    "sha256": "2630967be8185193bd382be294e3ec9badbfd46e512258c352297374b176481f"
+  },
+  "ejemplos_del_libro": {
+    "unidades": 35,
+    "textos_fuera_de_verificacion": 35,
+    "unidades_con_esos_textos": 45,
+    "id_unidad": [
+      "AR-NAP-CB:general.7",
+      "BR-BNCC-EF-2018:EF08CI02",
+      "BR-BNCC-EF-2018:EF08CI04",
+      "BR-BNCC-EM-2018:EM13CNT301",
+      "CO-DBA-CN:G11.D3.E1",
+      "CO-DBA-CN:G6.D2.E1",
+      "CO-DBA-CN:G8.D4.E1",
+      "CO-DBA-CN:G9.D3.E1",
+      "CO-DBA-CN:G9.D3.E2",
+      "CO-EBC-2004:G10-11.desarrollo_compromisos.12",
+      "CO-EBC-2004:G10-11.entorno_fisico.6",
+      "CO-EBC-2004:G10-11.me_aproximo.5",
+      "CO-EBC-2004:G6-7.desarrollo_compromisos.1",
+      "CO-EBC-2004:G6-7.desarrollo_compromisos.10",
+      "CO-EBC-2004:G6-7.desarrollo_compromisos.11",
+      "CO-EBC-2004:G6-7.desarrollo_compromisos.5",
+      "CO-EBC-2004:G6-7.entorno_fisico.10",
+      "CO-EBC-2004:G6-7.entorno_fisico.11",
+      "CO-EBC-2004:G6-7.entorno_vivo.11",
+      "CO-EBC-2004:G6-7.me_aproximo.12",
+      "CO-EBC-2004:G6-7.me_aproximo.18",
+      "CO-EBC-2004:G6-7.me_aproximo.5",
+      "CO-EBC-2004:G6-7.me_aproximo.7",
+      "CO-EBC-2004:G8-9.ciencia_tecnologia_sociedad.2",
+      "CO-EBC-2004:G8-9.entorno_fisico.3",
+      "CO-EBC-2004:G8-9.entorno_vivo.15",
+      "MX-PSINT-F6:G1.20",
+      "MX-PSINT-F6:G2.20",
+      "MX-PSINT-F6:G2.5",
+      "PE-PCS-2016:S1.disena.3",
+      "PE-PCS-2016:S1.disena.4",
+      "PE-PCS-2016:S1.indaga.1",
+      "PE-PCS-2016:S1.indaga.2",
+      "PE-PCS-2016:S1.indaga.4",
+      "PE-PCS-2016:S5.explica.9"
+    ]
+  },
+  "salida_datos": "data/processed/curriculo/textos_unicos_09_v2.jsonl",
+  "salida_datos_sha256": "dae55710bb0fe27b16181b58eb2227ce9a10b0c4afb9bc3c85c744f41b38197d"
+}
