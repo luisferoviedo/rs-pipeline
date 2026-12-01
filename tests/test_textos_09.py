@@ -236,7 +236,7 @@ def test_ejemplos_del_libro_falla(libro, muestra, mensaje):
 
 
 def test_no_sobrescribe(tmp_path):
-    previa = tmp_path / "textos_unicos_09_v4.jsonl"
+    previa = tmp_path / "textos_unicos_09_v5.jsonl"
     previa.write_text("x", encoding="utf-8")
     with pytest.raises(ErrorPipeline, match="no se sobrescribe"):
         X.correr(tmp_path, tmp_path)
@@ -265,7 +265,7 @@ def real(tmp_path_factory):
 @con_datos
 def test_real_conteos(real):
     d, unidades = real
-    textos = jsonl(d / "textos_unicos_09_v4.jsonl")
+    textos = jsonl(d / "textos_unicos_09_v5.jsonl")
     assert (len(unidades), len(textos)) == (820, 772)
     assert Counter(t["n_unidades"] for t in textos) == {1: 739, 2: 18, 3: 15}
     ids = [i for t in textos for i in t["id_unidad"]]
@@ -280,7 +280,7 @@ def test_real_conteos(real):
 def test_real_salidas_registradas(real):
     """Una corrida nueva da las mismas tablas que registran los resúmenes de git."""
     d, _ = real
-    for nombre in ("textos_unicos_09_v4", "muestra_piloto_09_v4"):
+    for nombre in ("textos_unicos_09_v5", "muestra_piloto_09_v5"):
         resumen = json.loads((X.TABLAS / f"{nombre}.json").read_text("utf-8"))
         nueva = hashlib.sha256((d / f"{nombre}.jsonl").read_bytes()).hexdigest()
         assert resumen["salida_datos_sha256"] == nueva
@@ -290,7 +290,7 @@ def test_real_salidas_registradas(real):
 @con_datos
 def test_real_muestra(real):
     d, unidades = real
-    muestra = jsonl(d / "muestra_piloto_09_v4.jsonl")
+    muestra = jsonl(d / "muestra_piloto_09_v5.jsonl")
     por_id = {u["id_unidad"]: u for u in unidades}
     assert Counter(m["estrato"] for m in muestra) == dict.fromkeys(X.ESTRATOS, 5)
     assert len({m["id_texto"] for m in muestra}) == 35
@@ -308,7 +308,7 @@ def test_real_muestra(real):
 @con_datos
 def test_real_reemplazo(real):
     d, unidades = real
-    muestra = jsonl(d / "muestra_piloto_09_v4.jsonl")
+    muestra = jsonl(d / "muestra_piloto_09_v5.jsonl")
     sorteo = X.muestrear(unidades, X.SEMILLA, 5)
     cambios = [
         (a["id_muestra"], a["id_unidad"], b["id_unidad"])
@@ -316,7 +316,7 @@ def test_real_reemplazo(real):
         if a != b
     ]
     assert cambios == [("P05", "CO-DBA-CN:G9.D3.E3", "CO-DBA-CN:G9.D5.E3")]
-    resumen = json.loads((d / "muestra_piloto_09_v4.json").read_text("utf-8"))
+    resumen = json.loads((d / "muestra_piloto_09_v5.json").read_text("utf-8"))
     assert [(c["retirada"], c["entra"]) for c in resumen["reemplazos"]] == [
         ("CO-DBA-CN:G9.D3.E3", "CO-DBA-CN:G9.D3.E2"),
         ("CO-DBA-CN:G9.D3.E2", "CO-DBA-CN:G9.D5.E3"),
@@ -339,8 +339,12 @@ def ejemplos(nodo):
 def test_libro_estructura_y_fuentes():
     libro = yaml.safe_load(X.LIBRO.read_text(encoding="utf-8"))
     assert libro["campos_registro"] == [
-        "competencia_icfes",
-        "competencia_pisa",
+        "icfes_uso_comprensivo",
+        "icfes_explicacion_fenomenos",
+        "icfes_indagacion",
+        "pisa_1",
+        "pisa_2",
+        "pisa_3",
         "C03",
         "C05",
         "C08",
@@ -359,7 +363,7 @@ def test_libro_estructura_y_fuentes():
         for valor in bloque["valores"]:
             assert bloque[valor]["ejemplos"]["si"] and bloque[valor]["ejemplos"]["no"]
             for contra in bloque[valor]["ejemplos"]["no"]:
-                assert contra["corresponde"] in bloque["valores"]
+                assert contra["corresponde"] in [*bloque["valores"], "ninguna"]
                 assert contra["corresponde"] != valor
 
 
@@ -367,28 +371,31 @@ def test_libro_estructura_y_fuentes():
 def test_libro_ejemplos_reales_marcados_y_fuera_del_piloto(real):
     d, unidades = real
     por_id = {u["id_unidad"]: u for u in unidades}
-    piloto = {m["id_texto"] for m in jsonl(d / "muestra_piloto_09_v4.jsonl")}
+    piloto = {m["id_texto"] for m in jsonl(d / "muestra_piloto_09_v5.jsonl")}
     hallados = list(ejemplos(yaml.safe_load(X.LIBRO.read_text(encoding="utf-8"))))
     ids = {e["id_unidad"] for e in hallados}
-    assert len(ids) == 35
+    assert len(ids) == 44
     for e in hallados:
         assert e["texto"] == por_id[e["id_unidad"]]["texto"]
         assert X.id_texto(X.normalizar(e["texto"])) not in piloto
-        # ICFES y PISA quedan sin usar, para poder cotejar su competencia declarada
-        assert por_id[e["id_unidad"]]["documento"] not in (
+        # ICFES y PISA quedan sin usar, para poder cotejar su competencia declarada;
+        # la excepción es la viñeta de predicciones (D61, séptima adenda)
+        assert e["id_unidad"] == "OCDE-PISA2025-MARCO:C1.3" or por_id[e["id_unidad"]][
+            "documento"
+        ] not in (
             "CO-ICFES-MR-CN-S11",
             "OCDE-PISA2025-MARCO",
         )
-    textos = jsonl(d / "textos_unicos_09_v4.jsonl")
+    textos = jsonl(d / "textos_unicos_09_v5.jsonl")
     fuera = [t for t in textos if t["fuera_de_verificacion"]]
     assert {i for t in fuera for i in t["ejemplo_en_libro"]} == ids
-    # D61, quinta adenda: a los 35 ejemplos se suman 4 unidades de disena.4
+    # D61, séptima adenda: a los 44 ejemplos se suman 4 unidades de disena.4
     casos = {i for t in fuera for i in t["caso_limite_en_libro"]}
     assert casos == {f"PE-PCS-2016:S{g}.disena.4" for g in range(2, 6)}
-    assert len(ids | casos) == 39
+    assert len(ids | casos) == 48
     # 38 textos: 4.º y 5.º comparten el suyo
-    assert (len(fuera), sum(t["n_unidades"] for t in fuera)) == (38, 49)
-    assert len(textos) - len(fuera) == 734
+    assert (len(fuera), sum(t["n_unidades"] for t in fuera)) == (47, 58)
+    assert len(textos) - len(fuera) == 725
 
 
 def plano(texto: str) -> str:
@@ -417,7 +424,7 @@ def test_libro_citas_en_el_pdf(marco):
 
 @con_datos
 def test_real_elegibles_y_tamano_de_la_verificacion(real):
-    """D61: 734 textos elegibles y una muestra de 151 (celdas país × CINE)."""
+    """D61: 725 textos elegibles y una muestra de 150 (celdas país × CINE)."""
     d, unidades = real
     por_id = {u["id_unidad"]: u for u in unidades}
     libro = yaml.safe_load(X.LIBRO.read_text(encoding="utf-8"))
@@ -430,7 +437,7 @@ def test_real_elegibles_y_tamano_de_la_verificacion(real):
     assert visibles == {f"PE-PCS-2016:S{g}.disena.4" for g in range(2, 6)}
     elegibles = [
         t
-        for t in jsonl(d / "textos_unicos_09_v4.jsonl")
+        for t in jsonl(d / "textos_unicos_09_v5.jsonl")
         if not (t["fuera_de_verificacion"] or visibles & set(t["id_unidad"]))
     ]
     celdas = Counter()
@@ -441,7 +448,7 @@ def test_real_elegibles_y_tamano_de_la_verificacion(real):
         niveles = tuple(sorted({n for u in suyas for n in u["nivel_cine"]}))
         celdas[(pais.pop(), niveles)] += 1
     muestra = {k: min(n, max(10, math.ceil(0.15 * n))) for k, n in celdas.items()}
-    assert (len(elegibles), sum(muestra.values())) == (734, 151)
+    assert (len(elegibles), sum(muestra.values())) == (725, 150)
     assert (celdas[("Perú", (2,))], celdas[("Perú", (3,))]) == (52, 37)
     assert muestra[("Perú", (2, 3))] == 1
 
@@ -449,14 +456,14 @@ def test_real_elegibles_y_tamano_de_la_verificacion(real):
 @con_datos
 def test_real_resumen_de_la_verificacion(real):
     d, _ = real
-    resumen = json.loads((d / "textos_unicos_09_v4.json").read_text("utf-8"))
+    resumen = json.loads((d / "textos_unicos_09_v5.json").read_text("utf-8"))
     assert resumen["fuera_de_verificacion"] == {
-        "unidades_con_codigo_a_la_vista": 39,
-        "textos": 38,
-        "unidades_con_esos_textos": 49,
-        "textos_elegibles": 734,
+        "unidades_con_codigo_a_la_vista": 48,
+        "textos": 47,
+        "unidades_con_esos_textos": 58,
+        "textos_elegibles": 725,
     }
-    assert resumen["ejemplos_del_libro"]["unidades"] == 35
+    assert resumen["ejemplos_del_libro"]["unidades"] == 44
     assert resumen["casos_limite_del_libro"]["unidades"] == 4
 
 

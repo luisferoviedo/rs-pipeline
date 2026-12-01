@@ -748,3 +748,126 @@ Decisiones de Luis Fer, sin ningún código asignado todavía.
   - *Líneas cambiadas en `tests/test_textos_09.py`:* en la prueba de los ejemplos del libro, `(35, 45)` pasa a `(38, 49)` y `737` a `734`, y se agregan las aserciones de las 4 unidades y de las 39. Además, los nombres de las salidas pasan de `_v3` a `_v4`. Las aserciones del piloto (35 unidades) no cambian.
 - **Marca en la tabla de textos.** `textos_unicos_09_v4` agrega `caso_limite_en_libro` y pone `fuera_de_verificacion` en los textos de `S2` a `S5.disena.4`; el script lee la lista del caso límite del libro y falla si una unidad no existe o está en el piloto. Resuelve el pendiente de la cuarta adenda. `muestra_piloto_09_v4` tiene el mismo contenido que la `v3`. Las salidas anteriores no se tocan y dejan de usarse. El libro `09_v5` no cambia.
 - **No se fijan en el libro** `CO-EBC-2004:G8-9.me_aproximo.4` ni `CO-EBC-2004:G6-7.entorno_fisico.2`, cercanos a la regla de C08: el primero lo resuelve la regla nueva y el segundo la regla de duda. Sin fijar, siguen en la verificación, que es donde sirven los casos fronterizos.
+
+### Sexta adenda a D61 (30 nov 2026, tras el piloto y antes del lote): competencias en 0/1, predecir, finalidad y segundo piloto
+Decisiones de Luis Fer sobre el piloto de 35, codificado por Claude Code (`claude-sonnet-5-5`) con el libro `09_v5` (sha256 `d036dde2eb3512ae38dea708a3e8508472610c04018620eed4e87cb94b4b7c11`; salidas `piloto_codificado_09_v1`). Resultado que motiva los cambios: 16 de los 35 textos quedaron con duda; C08 no tuvo positivos y C03 tuvo uno. El lote no se ha codificado.
+- **(A) Competencias en 0/1.** Cada competencia se marca por separado: ICFES (uso comprensivo, explicación de fenómenos, indagación) y PISA (1, 2, 3), como C03, C05 y C08. Un texto puede exigir varias o ninguna; «ninguna» es el caso en que las tres de un marco quedan en 0. Se eliminan la regla principal, el desempate y el conteo de acciones. Las listas `no_cuenta` señalan que esa competencia no está en el texto. **Deroga** la «competencia principal» del punto (3) de D61, y de la primera adenda el punto (7) y la parte «salvo que otras acciones pesen más» del punto (6).
+- **(B2) Predecir.** La asimetría es intencional y viene de las fuentes: el ICFES pone «hacer predicciones» en indagación (pág. PDF 29) y PISA pone «Make and justify appropriate scientific predictions and solutions» en la competencia 1 (recuadro 2.3, pág. PDF 34).
+- **(B3) Finalidad y gerundio.** Una finalidad («para explicar») o un gerundio subordinado exigen la acción cuando la hace el estudiante.
+
+**Libro `09_v6` (borrador, pendiente de aprobación).** Implementación (revisable, por confirmar):
+- Nueve campos de registro: `icfes_uso_comprensivo`, `icfes_explicacion_fenomenos`, `icfes_indagacion`, `pisa_1`, `pisa_2`, `pisa_3`, `C03`, `C05`, `C08`.
+- «Ante duda, 0» se extiende de los tres criterios a los nueve códigos.
+- «Planear no es hacer» prevalece sobre la finalidad: «propone procedimientos para medir» no exige medir. Sin esta precedencia, el ejemplo de C03 = 0 `PE-PCS-2016:S1.indaga.2` cambiaría.
+- La solución tecnológica marca uso comprensivo y PISA 1; las demás competencias, si el texto además las exige.
+- Se quita el único ítem de `no_cuenta` que era de conteo (explicación de fenómenos) y se reescriben tres de PISA que suponían una sola competencia. «Ninguna» sale de `valores`; sus ejemplos se conservan, y en los ejemplos «no», `corresponde` pasa a significar «una competencia que ese texto sí marca».
+- La viñeta de predicciones es una unidad de PISA (`OCDE-PISA2025-MARCO:C1.3`) y el libro hasta ahora no citaba viñetas. Su código queda a la vista (ver pendientes).
+- Los 35 ejemplos y sus textos no cambian: siguen `textos_unicos_09_v4` y `muestra_piloto_09_v4`, cuyos resúmenes registran el libro `09_v5`.
+- Limitación nueva, en el libro: la `09_v6` se escribió después de ver los resultados del piloto.
+
+**Cotejo con la competencia declarada (ajusta la correspondencia de la cuarta y la quinta adenda).** La concordancia pasa a ser «la competencia declarada está entre las marcadas»: proporción de textos con 1 en la columna que corresponde. Las celdas limpias, parciales y sin correspondencia no cambian.
+
+| Competencia declarada | Columna ICFES | Columna PISA |
+|---|---|---|
+| PE Indaga | `icfes_indagacion` (limpia) | `pisa_2` (limpia) |
+| PE Explica | `icfes_explicacion_fenomenos` (limpia) | `pisa_1` (parcial) |
+| BR 3 | `icfes_indagacion` (parcial) | sin correspondencia |
+| PE Diseña, BR 1, BR 2 | sin correspondencia | sin correspondencia |
+
+En todas las filas se reporta la proporción de 1 en las seis columnas. *Propuesta de Claude, pendiente:* con varias marcas posibles, la concordancia sube cuanto más se marque. Reportar junto a cada una la proporción de 1 de esa columna en los textos de las **otras** competencias declaradas del mismo documento y el número medio de competencias marcadas por texto.
+
+#### (C) Reglas propuestas (pendientes de aprobación; no están en el libro)
+Los ejemplos son unidades reales que no están en el piloto, no eran ejemplos del libro y no son de Perú ni del Ensino Médio de Brasil (para no tocar el cotejo). Los códigos que no se nombran son 0.
+
+**C4. Verbos que no están en ninguna lista.** El verbo se clasifica por aquello sobre lo que recae: (a) datos o resultados → indagación y PISA 2; información o fuentes → indagación y PISA 3; (b) un fenómeno, sistema, concepto o consecuencia (analizar sus partes y relaciones, o discutirlo sin pedir argumentos) → uso comprensivo y PISA 1; (c) discutir con argumentos, evidencias o postura → explicación de fenómenos y PISA 3; (d) usar lenguaje o representaciones científicas → uso comprensivo y PISA 1; (e) valorar, apreciar o construir una visión, sin pedir argumentos → no marca.
+- Fuente: ICFES pág. 28, «establecer relaciones entre ellos o con fenómenos que se observan con frecuencia» (b); ICFES pág. 29, «buscar, seleccionar, organizar e interpretar información relevante» (a); PISA pág. 34, «Explanations in science require different forms of representations and students need to be able to use written text, diagrams, charts and graphs.» (d); PISA pág. 36, título «Research, evaluate and use scientific information for decision making and action» (c).
+- `fuera_de_la_fuente`: el reparto según el objeto, «discutir» y todo (e).
+- Ejemplo: `CO-EBC-2004:G8-9.entorno_vivo.6` «Analizo las consecuencias del control de la natalidad en las poblaciones.» → uso comprensivo = 1, PISA 1 = 1. `MX-PSINT-F6:G3.22` «Valora el aprovechamiento de propiedades de compuestos iónicos y moleculares en el cuerpo humano y en diferentes ámbitos.» → las seis en 0.
+
+**C5. Comunicar y divulgar.** Marca según lo comunicado: resultados, conclusiones o el proceso de una indagación → indagación y PISA 2; información o fuentes → indagación y PISA 3; divulgar acciones, campañas o producciones sin información, datos ni evidencia nombrados → no marca.
+- Fuente: PISA pág. 35, «Those who possess this competency can interpret the meaning of scientific evidence and its implications for a specified audience in their own words, using diagrams or other representations as appropriate.» (PISA 2); PISA pág. 36, título del recuadro 2.5 (PISA 3).
+- `fuera_de_la_fuente`: todo lo del ICFES (su definición no menciona comunicar) y el caso de divulgar acciones.
+- Ejemplo: `CO-EBC-2004:G6-7.me_aproximo.21` «Comunico oralmente y por escrito el proceso de indagación y los resultados que obtengo, utilizando gráficas, tablas y ecuaciones aritméticas.» → indagación = 1, PISA 2 = 1, C05 = 1.
+
+**C6. Explicar algo que no es un fenómeno.** Explicar, justificar o argumentar marca explicación de fenómenos y PISA 1 cuando recae sobre un fenómeno o problema científico, un modelo, una afirmación científica o las implicaciones de la ciencia para la sociedad, la salud o el ambiente. Justificar una decisión o una postura sigue en PISA 3. Si el objeto no es científico (normas del grupo, convivencia), no marca.
+- Fuente: ICFES pág. 28, «establecer la validez o coherencia de una afirmación o de un argumento relacionado con un fenómeno o problema científico»; PISA pág. 34, «explain the potential implications of scientific knowledge for society».
+- `fuera_de_la_fuente`: llevar las implicaciones y la importancia a la explicación de fenómenos del ICFES; salud y ambiente.
+- Ejemplo: `CO-DBA-CN:G8.D5.E4` «Explica la importancia de la aplicación de medidas preventivas de patologías relacionadas con el sistema reproductor.» → explicación = 1, PISA 1 = 1.
+
+**C7. Solución tecnológica.** Es solución lo que el estudiante propone, diseña, construye, aplica o prueba para resolver un problema de ciencia, tecnología, salud o ambiente (objeto, dispositivo, procedimiento, estrategia, iniciativa o acción), nombre o no el conocimiento científico: uso comprensivo y PISA 1. Sus pasos de diseño (representar, describir, seleccionar materiales, prever costo o tiempo, proponer cómo probar) no marcan por sí solos indagación ni PISA 2; ejecutar la prueba y registrar o analizar lo que arroja marca según esas listas. Diseñar una experiencia para responder una pregunta o demostrar una ley no es solución: es indagación y PISA 2. Cuidado, hábitos o actitudes sin problema ni solución no marcan.
+- Fuente: ICFES pág. 28, «comprender y usar nociones, conceptos y teorías de las ciencias naturales en la solución de problemas»; PISA pág. 34, «Explaining in science also extends to predicting what will happen and proposing solutions to science-related problems. For example, planning ways of mitigating the effects of future sea-level rises.»
+- `fuera_de_la_fuente`: «nombre o no el conocimiento», los pasos de diseño y la separación con el diseño de experiencias.
+- Ejemplo: `BR-BNCC-EF-2018:EF08CI05` «Propor ações coletivas para otimizar o uso de energia elétrica em sua escola e/ou comunidade, com base na seleção de equipamentos segundo critérios de sustentabilidade (consumo de energia e eficiência energética) e hábitos de consumo responsável.» → uso comprensivo = 1, PISA 1 = 1. Contraejemplo: `CO-DBA-CN:G9.D4.E3` «Diseña experiencias que puedan demostrar cada una de las leyes de Mendel y los resultados numéricos obtenidos.» → indagación = 1, PISA 2 = 1.
+
+**C8. «Exige» de C03 más amplio que su «cuenta».** La lista «cuenta» es cerrada y manda. `exige` pasa a: «El estudiante manipula variables o condiciones, experimenta, simula, o prueba y ajusta algo que construye, sobre un fenómeno o sistema real o simulado.» Aplicar una medida, estrategia, método o proyecto sin ninguna de esas acciones es C03 = 0.
+- Fuente: enunciado de C03 (`criterios_v1.yaml`), «manipule variables independientes, modifique las condiciones de los sistemas simulados».
+- `fuera_de_la_fuente`: que la lista sea cerrada. La fuente también nombra instrumentos virtuales; medir sigue en C05, como ya dice el libro.
+- Ejemplo: `MX-PSINT-F6:G3.13` «Diseña y lleva a cabo proyectos comunitarios con la intención de proponer medidas preventivas o alternativas de solución, factibles y sustentables para el cuidado de la salud y el medio ambiente.» → C03 = 0 (uso comprensivo = 1 y PISA 1 = 1 por C7).
+
+**C9. Qué es un dato.** Dato es un valor, una medición, una observación registrada o un resultado que el texto nombra como tal (datos, resultados, mediciones, registros, o gráficas y tablas de ellos), propio o ajeno. No son datos una magnitud, propiedad o cantidad nombrada como concepto (masa, temperatura, cantidad de sustancia), la información, los textos, las fuentes, los ejemplos ni los modelos. Pedir que se mida sigue siendo C05 = 1 aunque solo se nombre la magnitud.
+- Fuente: ICFES pág. 29, «interpretar o elaborar gráficas o tablas de datos para reconocer correlaciones»; PISA pág. 40 (recuadro 2.7), «Concepts of measurement, e.g. quantitative (measurements), qualitative (observations)».
+- `fuera_de_la_fuente`: la definición y la lista de lo que no es dato; ninguna de las dos fuentes define «dato».
+- Ejemplo: `CO-EBC-2004:G8-9.entorno_fisico.1` «Comparo masa, peso, cantidad de sustancia y densidad de diferentes materiales.» → C05 = 0 (uso comprensivo = 1, PISA 1 = 1).
+
+#### (D) Segundo piloto dirigido (propuesta; nada codificado)
+`outputs/tablas/propuesta_piloto2_09_v1.json` (sin textos): 40 textos, con su palabra clave, su documento, la regla, los candidatos por palabra y el sha256 de las entradas y del libro.
+- **Muestra intencional, no aleatoria.** Sirve para probar las reglas, no para estimar frecuencias ni acuerdo del corpus. La palabra clave busca que haya positivos y negativos de C03, C05 y C08, pero no lo garantiza: sin codificar no se sabe.
+- **Cuotas:** experimenta 5 · mide 5 · registra 3 · datos 5 · gráfica 4 · contrasta 5 · verifica 5 · variables 4 · prototipo 4. «Registra» solo tiene 3 textos disponibles. «Prototipo» solo tenía 1, así que se amplió a montaje, circuito, dispositivo y solución tecnológica.
+- **Regla mecánica (implementación):** patrones en es, en y pt; semilla 20261130; de la palabra con menos candidatos a la que tiene más; se prefiere el documento menos usado; máximo 6 por documento; ningún par con similitud de 0,85 o más. Excluye el piloto 1, los textos con código a la vista (libro y reglas propuestas) y la viñeta de predicciones.
+- **Por documento:** AR CB 3 · AR CO 3 · BR EF 2 · BR EM 4 · DBA 4 · EBC 6 · ICFES 4 · MCCEMS 2 · PSINT 4 · PISA 2 · PE 6.
+- Entra `CO-EBC-2004:G6-7.entorno_fisico.2`, que la quinta adenda dejó como caso fronterizo para la verificación.
+- **Para codificar a ciegas:** archivo nuevo con solo `id_texto`, `idioma` y `texto`, en orden barajado (el del piloto 1 traía además `id_unidad` y `estrato`), y en una **sesión nueva** que lea solo `CLAUDE.md`, el libro y ese archivo: la sesión que escribió esta adenda vio los identificadores y la competencia declarada.
+- **Implementación pendiente:** la selección se hizo con un guion temporal. Al aprobarla pasa a `src/` con sus pruebas.
+
+#### Pendientes de decisión (Luis Fer)
+1. Aprobar o cambiar C4–C9 y la implementación del libro `09_v6`.
+2. Sacar de la verificación los textos con código a la vista en esta adenda: los 8 ejemplos de C4–C9 y la viñeta. Quedarían 725 elegibles y 150 de muestra (hoy 734 y 151).
+3. Textos de los pilotos en la verificación: Luis Fer vio códigos del piloto 1. Sacarlos junto con lo del punto 2 deja 690 y 146; sacar además los del piloto 2, 650 y 142. La celda de PISA bajaría a 9 y a 7.
+4. Las 35 líneas del piloto en `logs/codificacion_claude.jsonl` tienen otro formato y hacen fallar 4 pruebas de la codificación de informes (`KeyError: 'libro'`; en una copia sin ellas esas pruebas pasan). *Propuesta:* moverlas sin cambiarlas a `logs/codificacion_curriculo_09.jsonl` y registrar ahí los siguientes pilotos; CLAUDE.md nombraría los dos registros.
+5. Autorizar el cambio de especificación en `test_libro_estructura_y_fuentes` (`tests/test_textos_09.py`): los campos de registro pasan de 5 a 9 y `corresponde` admite «ninguna» fuera de `valores`.
+
+### Séptima adenda a D61 (30 nov 2026, antes del lote): aprobación de las reglas 4–9, regla general de verificación y segundo piloto
+Decisiones de Luis Fer sobre la sexta adenda. El lote no se ha codificado.
+
+**(1) Registro de la codificación curricular y cambio de especificación en pruebas.**
+- Las 35 líneas del piloto 1 se movieron, **sin cambiarlas**, de `logs/codificacion_claude.jsonl` a `logs/codificacion_curriculo_09.jsonl`. Comprobado: antes, 276 líneas (sha256 `f04dbfc8e6843540641f21d056772122617212a6ffca6beb51800de0b3ef3e8c`); después, 241 en el de informes (`f930eede6fcb71099af34ef320adb7afcd26791ebd6ce948e739ac89086f4ea5`) y 35 en el nuevo (`9a41dd190df24a10dae71f810eab926f635610ff59c1b7f9e3d57bd201e763fb`, igual al sha256 de `piloto_codificado_09_v1.jsonl` que registró el piloto); las dos partes concatenadas son el archivo anterior. Los siguientes pilotos y el lote curricular van al registro nuevo.
+- **Autorizado:** cambiar dos aserciones de `test_libro_estructura_y_fuentes`. Es cambio de especificación: el libro pasó de 5 campos a 9 códigos. `campos_registro` lista los nueve, y `corresponde` admite «ninguna» fuera de `valores`.
+
+**(2) Aprobados (A), (B) y las reglas 4–9, con tres ajustes.** Todo pasa al libro `09_v7`.
+- (a) «Ante duda, 0» vale para las competencias. **Control:** si las tres de un marco quedan en 0 y el texto exige un desempeño científico, hay que revisarlo, porque «ninguna» se reserva para actitudes, hábitos y convivencia.
+- (b) Regla 7, razón: seleccionar instrumentos y prever pruebas dentro del diseño de una solución tecnológica no cuenta como «plantear procedimientos» de indagación, porque ese procedimiento no responde una pregunta científica sino que construye un artefacto.
+- (c) Regla 4, «valorar» en dos: apreciar o dar importancia → ninguna; valorar datos, evidencias o el alcance de una conclusión → indagación.
+- *Implementación (revisable, por confirmar):*
+  - (c) marca también PISA 2, que ya contaba «valora su alcance» (cita de la pág. PDF 35 en el libro).
+  - «Usar representaciones» (regla 4) excluye las gráficas y tablas de datos, y PISA 1 lo precisa: sin eso, el ejemplo de la regla 5 podría marcar PISA 1.
+  - «Explicar o justificar una importancia» no es apreciar: sigue la regla 6.
+  - «Construir una visión» sin argumentos queda en ninguna, y «divulgar acciones» no marca; si el texto exige un desempeño científico, los alcanza el control (a).
+  - El control (a): si tras revisar siguen las tres en 0, el marco se anota en `revisar_ninguna` para Luis Fer. Es una regla del libro; ningún script la comprueba todavía.
+  - La regla de «ninguna» conserva valores, cuidado y trabajo en grupo como ejemplos de actitudes y convivencia, y suma apreciar o dar importancia.
+  - Las listas `cuenta` y `no_cuenta` se ajustaron para no contradecir las reglas 4–9 (uso comprensivo, explicación, indagación, PISA 1 y PISA 2). La lista de C03 queda cerrada y `exige` coincide con ella; C05 define «dato».
+  - El libro suma dos secciones: `registro` (archivo y campos de cada línea) y `verificacion` (la regla del punto 3).
+
+**(3) Verificación humana: regla general.** Sale de la muestra **únicamente el texto cuyo código quede escrito en el libro** (todo bloque con `id_unidad` y `texto`, y las unidades de los casos límite). La exclusión es automática al fijar un ejemplo nuevo: `textos_09` la lee del libro, y una prueba comprueba que ninguna unidad nombrada en el libro quede dentro.
+- **Los dos pilotos siguen en el conjunto.** Sirvieron para afinar las reglas, como el piloto de 5 y la muestra de 40, que D53 llama calibración del libro de códigos (nota de calibración en D52). Queda declarado: Luis Fer vio códigos del piloto 1.
+- Resuelve los pendientes 2 y 3 de la sexta adenda y reemplaza, en cifras, la tercera y la cuarta adenda: **48 unidades** con código a la vista (44 ejemplos y 4 de `disena.4`), en 47 textos y 58 unidades con sus repeticiones; **725 textos elegibles y 150 de muestra** (antes 734 y 151).
+
+| Celda que cambia | Elegibles | Muestra |
+|---|---|---|
+| Brasil 2 | 61 → 60 | 10 |
+| Colombia 2 | 167 → 162 | 26 → 25 |
+| México 2 | 86 → 84 | 13 |
+| OCDE (PISA) 2–3 | 15 → 14 | 10 |
+
+- La viñeta de predicciones (`OCDE-PISA2025-MARCO:C1.3`) queda escrita como unidad en el libro y sale de la verificación.
+- **Salidas:** `textos_unicos_09_v5` y `muestra_piloto_09_v5` (el piloto 1 es idéntico byte a byte a la `v4`). Las anteriores no se tocan y dejan de usarse.
+- **Cambio de especificación en pruebas confirmadas (autorizado por Luis Fer, 30 nov 2026, aparte del punto 1).** En `tests/test_textos_09.py`: (a) nombres de salida `_v4` → `_v5`; (b) ejemplos 35 → 44 y unidades con código a la vista 39 → 48; (c) textos excluidos 38 → 47 (49 → 58 unidades); (d) elegibles 734 → 725 y muestra 151 → 150; (e) «ICFES y PISA sin usar como ejemplo» admite una sola excepción, la viñeta de predicciones. Las aserciones del piloto 1 no cambian.
+
+**(4) Segundo piloto aprobado (40 textos).**
+- `python -m rs_pipeline.piloto2_09` repite la selección y **falla si no da los 40 aprobados** en `propuesta_piloto2_09_v1.json`; dio los mismos.
+- **Archivo a ciegas:** `data/processed/curriculo/muestra_piloto2_09_v1.jsonl` (fuera de git; sha256 `0ec75055ae28ad455e2d17eb85e837e3cbae7057dfdb38e7c5d969ab2a763656`): solo `id_texto`, `idioma` y `texto`, barajado. Resumen sin textos: `outputs/tablas/muestra_piloto2_09_v1.json`.
+- **Para codificarlo:** sesión nueva que lea solo `CLAUDE.md`, el libro `09_v7` y ese archivo; registro en `logs/codificacion_curriculo_09.jsonl`. No debe leer este documento ni los resúmenes del piloto.
+- *Implementación (revisable):* el resumen guarda las 48 unidades que el libro dejaba fuera al escoger, para que las pruebas repitan la selección aunque después se fijen ejemplos nuevos. El módulo, en cambio, usa el libro vigente: si un ejemplo futuro cae en la muestra y se vuelve a correr, falla.
+- **Limitación (declarada):** dos textos de la muestra son casi iguales (similitud de 0,85 o más) a ejemplos del libro: `PE-PCS-2016:S5.indaga.4` (a `S1.indaga.4`) y `S5.disena.3` (a `S1.disena.3`). Su código es casi visible para quien codifica. La regla del punto 3 excluye solo el texto escrito, así que siguen en la verificación.
+- **Trazabilidad:** la propuesta registra el libro `09_v6` (sha256 `da2a72bd…`), que no llegó a git; la muestra registra el `09_v7`.
+
+**Pendiente:** CLAUDE.md nombra solo `logs/codificacion_claude.jsonl` para toda la codificación (D46). *Propuesta:* añadir que la curricular se registra en `logs/codificacion_curriculo_09.jsonl`.

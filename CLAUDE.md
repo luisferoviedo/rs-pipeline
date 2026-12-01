@@ -34,6 +34,7 @@
 ## Codificación asistida por Claude Code (D46)
 La codificación deductiva (piloto, muestra de 40 y los 196 informes) la hace Claude Code con la suscripción de Luis Fer, **no la API**.
 - Cada informe codificado deja una línea en `logs/codificacion_claude.jsonl` con: fecha, modelo que se está usando (ID exacto), versión del libro de códigos (hash del YAML), `id_ciego`, hash de la ficha leída, los 9 códigos y la justificación de una línea por código.
+- La **codificación curricular** (Bloque 9, enunciados) se registra aparte, en `logs/codificacion_curriculo_09.jsonl`, con los campos de la sección `registro` de `config/libro_codigos_09.yaml`; nunca en el log de informes (D61).
 - `logs/` sigue fuera de git (tiene justificaciones con contenido de fichas); a git va solo un resumen numérico.
 - Se codifica por lotes: máximo 100 unidades (informes o enunciados) por sesión, con commit cada 50 (D56).
 - Nunca se recodifica sobre un registro anterior: un nuevo intento es una nueva línea con su fecha.

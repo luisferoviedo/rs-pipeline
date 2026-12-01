@@ -1,0 +1,462 @@
+{
+  "decision": "D61, sexta adenda (propuesta, pendiente de aprobación; nada codificado)",
+  "fecha": "2026-11-30",
+  "tipo": "muestra intencional por palabras clave, no aleatoria",
+  "libro": {
+    "archivo": "config/libro_codigos_09.yaml",
+    "version": "09_v6",
+    "sha256": "da2a72bd76fc8c15b7af2855d0d2c340efa892358a574d0e5d26787ae6afe381"
+  },
+  "entradas": [
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_v2.jsonl",
+      "sha256": "71dfefe7351123926f49b00f60eb86a86e365fe435d7859816d02f0fa44dc881",
+      "unidades": 58
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_dba_v1.jsonl",
+      "sha256": "7f0979e9afe6d7906849c20b33d86aa5a732220d95fab47d13bab004beede0a7",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ebc_v1.jsonl",
+      "sha256": "38e57f2972d05a08a607f61b7491935d5e5bf4d1b69498624299ea0c9734fd32",
+      "unidades": 231
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_pe_v1.jsonl",
+      "sha256": "ab5578798d2a62946d4352da0472b558f252e43b60de8fb64133267b835fcfff",
+      "unidades": 107
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_ar_v1.jsonl",
+      "sha256": "897d38fd1fb9515d15bea540e761d1b30ed7db4a8199e0dfe1604cb9999e48bf",
+      "unidades": 99
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_mx_v1.jsonl",
+      "sha256": "2ca2cb1366967a989f7acd0e9e667ec9db200e3d1492475b95f239bd23c38591",
+      "unidades": 137
+    },
+    {
+      "archivo": "data/processed/curriculo/enunciados_09_br_v1.jsonl",
+      "sha256": "f0943d97d9d572d8d396dd34ed70375ede92bb683bf8fed3bef638a5493e0e23",
+      "unidades": 89
+    }
+  ],
+  "piloto_1": {
+    "archivo": "data/processed/curriculo/muestra_piloto_09_v4.jsonl",
+    "sha256": "ea869110af7825dae4233766abd762c1e62e1fabaa6fa0b2d0b6811a3963b6b0",
+    "textos_excluidos": 35
+  },
+  "regla": {
+    "semilla": 20261130,
+    "tope_por_documento": 6,
+    "similitud_maxima": 0.85,
+    "cuotas": {
+      "experimenta": 5,
+      "mide": 5,
+      "registra": 3,
+      "datos": 5,
+      "grafica": 4,
+      "contrasta": 5,
+      "verifica": 5,
+      "variables": 4,
+      "prototipo": 4
+    },
+    "patrones": {
+      "experimenta": "\\b(experiment\\w*|experiência\\w*)",
+      "mide": "\\b(mide|miden|mido|midiendo|medir|medici[oó]n|mediciones|medi[çc][ãa]o|medi[çc][õo]es|measur\\w+)\\b",
+      "registra": "\\b(registr\\w+|record(s|ed|ing)?)\\b",
+      "datos": "\\b(datos|dados|data)\\b",
+      "grafica": "\\b(gr[aá]fic\\w+|graphs?|charts?)\\b",
+      "contrasta": "\\b(contrast\\w+|confront\\w+|refut\\w+)",
+      "verifica": "\\b(verific\\w+|comprueb\\w+|comprobar|comprobaci\\w+|comprovar|verif[iy]\\w*)",
+      "variables": "\\b(variables?|vari[aá]ve(l|is))\\b",
+      "prototipo": "\\b(prototip\\w+|prot[óo]tip\\w+|prototype\\w*|montajes?|circuitos?|dispositivos?|soluci[oó]n tecnol[oó]gica)\\b"
+    },
+    "orden": "de la palabra con menos candidatos a la que tiene más"
+  },
+  "excluidas": {
+    "ejemplos_del_libro": 35,
+    "casos_limite": 4,
+    "ejemplos_de_reglas_propuestas": [
+      "BR-BNCC-EF-2018:EF08CI05",
+      "CO-DBA-CN:G8.D5.E4",
+      "CO-DBA-CN:G9.D4.E3",
+      "CO-EBC-2004:G6-7.me_aproximo.21",
+      "CO-EBC-2004:G8-9.entorno_fisico.1",
+      "CO-EBC-2004:G8-9.entorno_vivo.6",
+      "MX-PSINT-F6:G3.13",
+      "MX-PSINT-F6:G3.22"
+    ],
+    "vineta_de_prediccion": [
+      "OCDE-PISA2025-MARCO:C1.3"
+    ]
+  },
+  "candidatas_por_palabra_y_documento": {
+    "experimenta": {
+      "AR-NAP-CB": 2,
+      "AR-NAP-CO": 1,
+      "BR-BNCC-EF-2018": 1,
+      "BR-BNCC-EM-2018": 2,
+      "CO-DBA-CN": 2,
+      "CO-EBC-2004": 13,
+      "CO-ICFES-MR-CN-S11": 1,
+      "MX-MCCEMS-CNEYT-2025": 1,
+      "MX-PSINT-F6": 16,
+      "OCDE-PISA2025-MARCO": 2,
+      "PE-PCS-2016": 1
+    },
+    "mide": {
+      "CO-EBC-2004": 2,
+      "MX-PSINT-F6": 2,
+      "PE-PCS-2016": 13
+    },
+    "registra": {
+      "AR-NAP-CB": 1,
+      "CO-EBC-2004": 3,
+      "CO-ICFES-MR-CN-S11": 1
+    },
+    "datos": {
+      "BR-BNCC-EM-2018": 1,
+      "CO-DBA-CN": 2,
+      "CO-EBC-2004": 8,
+      "CO-ICFES-MR-CN-S11": 3,
+      "OCDE-PISA2025-MARCO": 1,
+      "PE-PCS-2016": 11
+    },
+    "grafica": {
+      "BR-BNCC-EM-2018": 2,
+      "CO-DBA-CN": 4,
+      "CO-EBC-2004": 2,
+      "CO-ICFES-MR-CN-S11": 2,
+      "PE-PCS-2016": 5
+    },
+    "contrasta": {
+      "AR-NAP-CB": 1,
+      "MX-PSINT-F6": 2,
+      "PE-PCS-2016": 6
+    },
+    "verifica": {
+      "CO-EBC-2004": 6,
+      "MX-MCCEMS-CNEYT-2025": 1,
+      "PE-PCS-2016": 3
+    },
+    "variables": {
+      "AR-NAP-CB": 3,
+      "AR-NAP-CO": 1,
+      "BR-BNCC-EF-2018": 1,
+      "BR-BNCC-EM-2018": 1,
+      "CO-DBA-CN": 3,
+      "CO-EBC-2004": 4,
+      "CO-ICFES-MR-CN-S11": 6,
+      "PE-PCS-2016": 14
+    },
+    "prototipo": {
+      "AR-NAP-CO": 1,
+      "BR-BNCC-EM-2018": 8,
+      "CO-DBA-CN": 3,
+      "CO-EBC-2004": 2,
+      "CO-ICFES-MR-CN-S11": 2,
+      "MX-PSINT-F6": 1,
+      "PE-PCS-2016": 10
+    }
+  },
+  "unidades": 40,
+  "por_documento": {
+    "AR-NAP-CB": 3,
+    "AR-NAP-CO": 3,
+    "BR-BNCC-EF-2018": 2,
+    "BR-BNCC-EM-2018": 4,
+    "CO-DBA-CN": 4,
+    "CO-EBC-2004": 6,
+    "CO-ICFES-MR-CN-S11": 4,
+    "MX-MCCEMS-CNEYT-2025": 2,
+    "MX-PSINT-F6": 4,
+    "OCDE-PISA2025-MARCO": 2,
+    "PE-PCS-2016": 6
+  },
+  "muestra": [
+    {
+      "palabra": "experimenta",
+      "id_unidad": "AR-NAP-CO:quimica.transformaciones_quimicas.1",
+      "documento": "AR-NAP-CO",
+      "idioma": "es",
+      "id_texto": "T-66a8fd1793c4"
+    },
+    {
+      "palabra": "experimenta",
+      "id_unidad": "BR-BNCC-EF-2018:EF09CI04",
+      "documento": "BR-BNCC-EF-2018",
+      "idioma": "pt",
+      "id_texto": "T-f17bfb0db7f6"
+    },
+    {
+      "palabra": "experimenta",
+      "id_unidad": "BR-BNCC-EM-2018:EM13CNT205",
+      "documento": "BR-BNCC-EM-2018",
+      "idioma": "pt",
+      "id_texto": "T-3b0cc28441d0"
+    },
+    {
+      "palabra": "experimenta",
+      "id_unidad": "MX-MCCEMS-CNEYT-2025:S1.1",
+      "documento": "MX-MCCEMS-CNEYT-2025",
+      "idioma": "es",
+      "id_texto": "T-e413f61b6860"
+    },
+    {
+      "palabra": "experimenta",
+      "id_unidad": "OCDE-PISA2025-MARCO:C2.3",
+      "documento": "OCDE-PISA2025-MARCO",
+      "idioma": "en",
+      "id_texto": "T-3eebd63200ae"
+    },
+    {
+      "palabra": "mide",
+      "id_unidad": "CO-EBC-2004:G6-7.me_aproximo.6",
+      "documento": "CO-EBC-2004",
+      "idioma": "es",
+      "id_texto": "T-b40c8ba24863"
+    },
+    {
+      "palabra": "mide",
+      "id_unidad": "MX-PSINT-F6:G2.3",
+      "documento": "MX-PSINT-F6",
+      "idioma": "es",
+      "id_texto": "T-fa5f3e1f2691"
+    },
+    {
+      "palabra": "mide",
+      "id_unidad": "MX-PSINT-F6:G3.5",
+      "documento": "MX-PSINT-F6",
+      "idioma": "es",
+      "id_texto": "T-93b81ca326b8"
+    },
+    {
+      "palabra": "mide",
+      "id_unidad": "PE-PCS-2016:S1.indaga.5",
+      "documento": "PE-PCS-2016",
+      "idioma": "es",
+      "id_texto": "T-b701eae277cc"
+    },
+    {
+      "palabra": "mide",
+      "id_unidad": "PE-PCS-2016:S4.indaga.5",
+      "documento": "PE-PCS-2016",
+      "idioma": "es",
+      "id_texto": "T-11f45a565821"
+    },
+    {
+      "palabra": "registra",
+      "id_unidad": "AR-NAP-CB:general.3",
+      "documento": "AR-NAP-CB",
+      "idioma": "es",
+      "id_texto": "T-071f9d27f488"
+    },
+    {
+      "palabra": "registra",
+      "id_unidad": "CO-EBC-2004:G8-9.me_aproximo.8",
+      "documento": "CO-EBC-2004",
+      "idioma": "es",
+      "id_texto": "T-30f426dc38d6"
+    },
+    {
+      "palabra": "registra",
+      "id_unidad": "CO-ICFES-MR-CN-S11:E9.4",
+      "documento": "CO-ICFES-MR-CN-S11",
+      "idioma": "es",
+      "id_texto": "T-fc724518b04f"
+    },
+    {
+      "palabra": "datos",
+      "id_unidad": "BR-BNCC-EM-2018:EM13CNT303",
+      "documento": "BR-BNCC-EM-2018",
+      "idioma": "pt",
+      "id_texto": "T-c027369dfcfc"
+    },
+    {
+      "palabra": "datos",
+      "id_unidad": "CO-DBA-CN:G8.D2.E2",
+      "documento": "CO-DBA-CN",
+      "idioma": "es",
+      "id_texto": "T-7b3520686ff0"
+    },
+    {
+      "palabra": "datos",
+      "id_unidad": "CO-EBC-2004:G8-9.me_aproximo.13",
+      "documento": "CO-EBC-2004",
+      "idioma": "es",
+      "id_texto": "T-9660006027c3"
+    },
+    {
+      "palabra": "datos",
+      "id_unidad": "CO-ICFES-MR-CN-S11:E8.1",
+      "documento": "CO-ICFES-MR-CN-S11",
+      "idioma": "es",
+      "id_texto": "T-13ec39ac3aaf"
+    },
+    {
+      "palabra": "datos",
+      "id_unidad": "OCDE-PISA2025-MARCO:C2.4",
+      "documento": "OCDE-PISA2025-MARCO",
+      "idioma": "en",
+      "id_texto": "T-972420bf1dac"
+    },
+    {
+      "palabra": "grafica",
+      "id_unidad": "BR-BNCC-EM-2018:EM13CNT302",
+      "documento": "BR-BNCC-EM-2018",
+      "idioma": "pt",
+      "id_texto": "T-7f0a87576d69"
+    },
+    {
+      "palabra": "grafica",
+      "id_unidad": "CO-DBA-CN:G9.D1.E1",
+      "documento": "CO-DBA-CN",
+      "idioma": "es",
+      "id_texto": "T-4b7a72f129f3"
+    },
+    {
+      "palabra": "grafica",
+      "id_unidad": "CO-ICFES-MR-CN-S11:E8.2",
+      "documento": "CO-ICFES-MR-CN-S11",
+      "idioma": "es",
+      "id_texto": "T-935e971b31c0"
+    },
+    {
+      "palabra": "grafica",
+      "id_unidad": "PE-PCS-2016:S3.indaga.3",
+      "documento": "PE-PCS-2016",
+      "idioma": "es",
+      "id_texto": "T-6c01934ee878"
+    },
+    {
+      "palabra": "contrasta",
+      "id_unidad": "AR-NAP-CB:G9.fisicos.4",
+      "documento": "AR-NAP-CB",
+      "idioma": "es",
+      "id_texto": "T-89d8af8f2d2b"
+    },
+    {
+      "palabra": "contrasta",
+      "id_unidad": "MX-PSINT-F6:G1.11",
+      "documento": "MX-PSINT-F6",
+      "idioma": "es",
+      "id_texto": "T-a983dacb2d8b"
+    },
+    {
+      "palabra": "contrasta",
+      "id_unidad": "MX-PSINT-F6:G1.19",
+      "documento": "MX-PSINT-F6",
+      "idioma": "es",
+      "id_texto": "T-e05933c39727"
+    },
+    {
+      "palabra": "contrasta",
+      "id_unidad": "PE-PCS-2016:S3.indaga.2",
+      "documento": "PE-PCS-2016",
+      "idioma": "es",
+      "id_texto": "T-2b539b16e23e"
+    },
+    {
+      "palabra": "contrasta",
+      "id_unidad": "PE-PCS-2016:S5.indaga.4",
+      "documento": "PE-PCS-2016",
+      "idioma": "es",
+      "id_texto": "T-7e75d55f5aae"
+    },
+    {
+      "palabra": "verifica",
+      "id_unidad": "CO-EBC-2004:G10-11.ciencia_tecnologia_sociedad.8",
+      "documento": "CO-EBC-2004",
+      "idioma": "es",
+      "id_texto": "T-4f67d0d0dd86"
+    },
+    {
+      "palabra": "verifica",
+      "id_unidad": "CO-EBC-2004:G6-7.entorno_fisico.2",
+      "documento": "CO-EBC-2004",
+      "idioma": "es",
+      "id_texto": "T-7ff5dd908d9b"
+    },
+    {
+      "palabra": "verifica",
+      "id_unidad": "CO-EBC-2004:G6-7.entorno_vivo.2",
+      "documento": "CO-EBC-2004",
+      "idioma": "es",
+      "id_texto": "T-538dcbe26589"
+    },
+    {
+      "palabra": "verifica",
+      "id_unidad": "MX-MCCEMS-CNEYT-2025:S4.2",
+      "documento": "MX-MCCEMS-CNEYT-2025",
+      "idioma": "es",
+      "id_texto": "T-a6d69cd3a907"
+    },
+    {
+      "palabra": "verifica",
+      "id_unidad": "PE-PCS-2016:S5.disena.3",
+      "documento": "PE-PCS-2016",
+      "idioma": "es",
+      "id_texto": "T-7b8cbf926500"
+    },
+    {
+      "palabra": "variables",
+      "id_unidad": "AR-NAP-CB:G9.materiales.2",
+      "documento": "AR-NAP-CB",
+      "idioma": "es",
+      "id_texto": "T-43ed3c169a94"
+    },
+    {
+      "palabra": "variables",
+      "id_unidad": "AR-NAP-CO:quimica.transformaciones_quimicas.3",
+      "documento": "AR-NAP-CO",
+      "idioma": "es",
+      "id_texto": "T-3ef1a2c1d8b9"
+    },
+    {
+      "palabra": "variables",
+      "id_unidad": "BR-BNCC-EF-2018:EF08CI15",
+      "documento": "BR-BNCC-EF-2018",
+      "idioma": "pt",
+      "id_texto": "T-bd2ae23ab78e"
+    },
+    {
+      "palabra": "variables",
+      "id_unidad": "CO-DBA-CN:G7.D1.E1",
+      "documento": "CO-DBA-CN",
+      "idioma": "es",
+      "id_texto": "T-75a5febbbe68"
+    },
+    {
+      "palabra": "prototipo",
+      "id_unidad": "AR-NAP-CO:fisica.3",
+      "documento": "AR-NAP-CO",
+      "idioma": "es",
+      "id_texto": "T-b87802beff90"
+    },
+    {
+      "palabra": "prototipo",
+      "id_unidad": "BR-BNCC-EM-2018:EM13CNT306",
+      "documento": "BR-BNCC-EM-2018",
+      "idioma": "pt",
+      "id_texto": "T-3f29b2811bb3"
+    },
+    {
+      "palabra": "prototipo",
+      "id_unidad": "CO-DBA-CN:G11.D3.E3",
+      "documento": "CO-DBA-CN",
+      "idioma": "es",
+      "id_texto": "T-a44fe9e8388a"
+    },
+    {
+      "palabra": "prototipo",
+      "id_unidad": "CO-ICFES-MR-CN-S11:E2.4",
+      "documento": "CO-ICFES-MR-CN-S11",
+      "idioma": "es",
+      "id_texto": "T-ebb0d2aaf83b"
+    }
+  ]
+}

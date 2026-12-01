@@ -1,8 +1,8 @@
 # Libro de códigos 09: codificación de enunciados curriculares (Bloque 9; D56, D60, D61).
-# Aprobado por Luis Fer (29 nov 2026; D61, cuarta adenda). Texto de los criterios: criterios_v1.yaml.
-version: 09_v5
+# Competencias en 0/1 por separado (D61, sexta adenda) y reglas 4–9 (séptima). Texto de los criterios: criterios_v1.yaml.
+version: 09_v7
 decision: D61
-estado: 'aprobado por Luis Fer (29 nov 2026), con el cambio de C08 de la cuarta adenda a D61'
+estado: 'reglas aprobadas por Luis Fer (30 nov 2026; D61, séptima adenda); texto de la 09_v7 por leer'
 fuente_criterios:
   archivo: config/criterios_v1.yaml
   sha256: 798e93c1f20bfd9353bf12fb38cc4466ccd9aac55baf3f565ec31f811a05805a
@@ -18,15 +18,24 @@ fuentes_competencias:
     sha256: 5b50212929d3fe97c7226e9180a7349a3b619d416e3a5424c327a59e2d33898f
     paginas_pdf:
     - 34
+    - 35
     - 36
-    nota: Se citan el título y la entrada de cada recuadro, no sus viñetas, que son las 15 unidades de PISA. Los
-      ítems de «cuenta» las resumen en español.
+    - 40
+    nota: De los recuadros 2.3 a 2.5 se citan el título y la entrada, no sus viñetas, que son las 15 unidades de
+      PISA; la única viñeta citada es la de predicciones, en competencias.prediccion. El recuadro 2.7 y los párrafos
+      de las págs. 34 y 35 no son unidades. Los ítems de «cuenta» resumen en español.
 limitaciones:
 - Las 15 unidades de PISA no ponen a prueba el código de competencia PISA, porque son los descriptores que lo
   definen; sí sirven para la competencia ICFES, C03, C05 y C08 (D61).
+- Las reglas de la 09_v6 y la 09_v7 se afinaron con el piloto de 35, codificado con la 09_v5 (D61, sexta y séptima
+  adendas).
 campos_registro:
-- competencia_icfes
-- competencia_pisa
+- icfes_uso_comprensivo
+- icfes_explicacion_fenomenos
+- icfes_indagacion
+- pisa_1
+- pisa_2
+- pisa_3
 - C03
 - C05
 - C08
@@ -48,42 +57,220 @@ campos_excluidos:
   contexto: columna, DBA, estándar, eje, unidad temática, contenido, ejemplo, grado
   texto_es: PISA y Brasil se codifican sobre el original (D61)
 escala:
-  0: El enunciado no exige el componente, o hay duda.
+  0: El enunciado no exige la competencia o el componente, o hay duda.
   1: El enunciado exige explícitamente al estudiante una acción de la lista «cuenta».
+registro:
+  archivo: logs/codificacion_curriculo_09.jsonl
+  linea_por_texto:
+  - fecha
+  - modelo (identificador exacto)
+  - libro_version y libro_sha256
+  - muestra_ruta y muestra_sha256
+  - id_texto, idioma y texto_sha256
+  - codigos (los nueve campos de campos_registro) y justificaciones
+  - revisar_ninguna (lista con «icfes», «pisa» o ambos, los marcos que, tras el control, siguen con las tres
+    competencias en 0 y exigen un desempeño científico; lista vacía si no hay)
+  salida_revisar_ninguna: 'Cada codificación entrega la lista de textos con las tres competencias de un marco en 0 y
+    dice cuáles quedaron anotados en revisar_ninguna. Se genera con «PYTHONPATH=src .venv/bin/python -m
+    rs_pipeline.revisar_ninguna_09 CODIFICADO.jsonl RESUMEN.json» y se reporta aunque esté vacía. Aparecer en la lista
+    no es un error: es un juicio que revisa Luis Fer.'
+  notas:
+  - No se escribe en logs/codificacion_claude.jsonl, que es de la codificación de informes (D61, séptima adenda).
+  - Nunca se recodifica sobre una línea; un intento nuevo es una línea nueva con su fecha (D46).
+verificacion:
+  regla: Sale de la muestra de verificación humana únicamente el texto cuyo código quede escrito en este libro (todo
+    bloque con «id_unidad» y «texto», y las unidades de los casos límite). La exclusión es automática al fijar un
+    ejemplo nuevo; no hay lista aparte.
+  pilotos: Los textos de los pilotos siguen en el conjunto. Sirvieron para afinar las reglas, como la calibración
+    de D52–D53.
 reglas:
 - Se codifica solo el texto de la unidad. No se completa con el contexto, el documento ni conocimiento propio.
 - Cada texto distinto se codifica una vez y su código se replica a todas sus unidades (D61).
 - PISA (inglés) y Brasil (portugués) se codifican sobre el original; la traducción se hace solo al reportar (D61).
-- 'En cada texto se registran los cinco códigos, siempre: competencia ICFES, competencia PISA, C03, C05 y C08, cada
-  uno con una justificación de una línea que cite las palabras del enunciado en que se apoya.'
+- 'En cada texto se registran los nueve códigos, siempre en 0/1: las tres competencias del ICFES, las tres de PISA,
+  C03, C05 y C08, cada uno con una justificación de una línea que cite las palabras del enunciado en que se apoya.'
 - '«Exige» quiere decir que el enunciado pide que el propio estudiante haga la acción. Vale cualquier forma gramatical:
   verbo («Registro», «Obtiene», «Planejar») o sustantivo de acción («El registro de…», «La formulación de…», como
   en Argentina).'
 - La acción pedida como medio también se exige («mediante actividades experimentales», «procedimientos en los que
   modifica variables»), si el que la hace es el estudiante. No se exige si es impersonal o de otros («experimentos
   en los que se observa…»).
-- Las acciones unidas por «o», «e» o «e/ou» cuentan cada una. Un medio opcional («com ou sem o uso de…») no cuenta.
+- 'Una finalidad («para explicar», «a fin de…») o un gerundio subordinado («explicando…») exigen la acción cuando la
+  hace el estudiante.'
+- Las acciones unidas por «o», «e» o «e/ou» se miran una por una. Un medio opcional («com ou sem o uso de…») no cuenta.
 - 'Planear no es hacer: diseñar, proponer o seleccionar un procedimiento no exige la acción que ese procedimiento
-  describe, salvo que el mismo texto pida además ejecutarlo.'
-- En C03, C05 y C08, ante duda entre 0 y 1, el 0.
-- 'Los tres criterios se deciden por separado: un texto puede tener 1 en varios o en ninguno.'
+  describe, salvo que el mismo texto pida además ejecutarlo. Esta regla prevalece sobre la de la finalidad: «propone
+  procedimientos para medir» no exige medir.'
+- No se cuentan las acciones ni se comparan entre sí; solo se decide si cada competencia o criterio está.
+- En los nueve códigos, ante duda entre 0 y 1, el 0.
+- 'Los nueve códigos se deciden por separado: un texto puede tener 1 en varios o en ninguno.'
 competencias:
-  regla_principal:
-  - 'Se asigna una sola competencia en cada marco: la del desempeño que el enunciado exige.'
-  - Si el texto pide varias acciones de competencias distintas, gana la que reúna más acciones. En empate, la de
-    la primera acción del texto.
-  - Proponer, construir o probar una solución tecnológica es uso comprensivo en ICFES y 1 en PISA, salvo que las
-    demás acciones del texto pesen más.
-  - '«Ninguna» es para enunciados sin desempeño científico: actitudes, valores, hábitos, cuidado, convivencia o
-    trabajo en grupo. No se usa por duda entre dos competencias: ahí se aplican las dos reglas anteriores.'
-  - 'La columna o el título no deciden: un enunciado de «compromisos» que pida informarse, analizar o argumentar
-    recibe competencia.'
+  reglas:
+  - 'Cada competencia se marca por separado, 0 o 1: en el ICFES, uso comprensivo, explicación de fenómenos e
+    indagación; en PISA, 1, 2 y 3. Un texto puede exigir varias o ninguna.'
+  - 'La lista «no_cuenta» señala que una competencia no está en el texto: esa acción, por sí sola, no la marca. La marca
+    solo otra acción del mismo texto que esté en su «cuenta».'
+  - 'Las soluciones tecnológicas se deciden con casos.solucion_tecnologica.'
+  - '«Ninguna» no es un código: es el texto con las tres competencias de un marco en 0. Se reserva para actitudes,
+    hábitos y convivencia (como los valores, el cuidado o el trabajo en grupo) y para apreciar o dar importancia.'
+  - 'La columna o el título no deciden: un enunciado de «compromisos» que pida informarse, analizar o argumentar marca
+    las competencias que correspondan.'
+  - 'En los ejemplos «no», «corresponde» nombra una competencia que ese texto sí marca (o «ninguna»); puede haber otras.'
+  control_ninguna: 'Si las tres competencias de un marco quedan en 0 y el texto exige un desempeño científico, hay que
+    revisarlo antes de cerrar el registro: «ninguna» se reserva para actitudes, hábitos y convivencia. Si tras revisar
+    siguen en 0, se registran así y el marco queda anotado en revisar_ninguna para Luis Fer.'
+  prediccion:
+    regla: 'Predecir marca indagación en el ICFES y la competencia 1 en PISA. La asimetría es intencional y viene de las
+      fuentes. En PISA, una predicción sin pedir investigarla no marca la 2.'
+    cita:
+      icfes:
+        pagina_pdf: 29
+        texto: este proceso puede implicar, entre otras cosas, observar detenidamente una situación, buscar relaciones,
+          hacer predicciones
+      pisa:
+        pagina_pdf: 34
+        recuadro: '2.3'
+        id_unidad: OCDE-PISA2025-MARCO:C1.3
+        texto: Make and justify appropriate scientific predictions and solutions
+  casos:
+    verbos_fuera_de_las_listas:
+      regla: Un verbo que no está en ninguna lista «cuenta» se clasifica por aquello sobre lo que recae.
+      reparto:
+      - 'Datos o resultados: indagación y PISA 2. Información o fuentes: indagación y PISA 3.'
+      - 'Un fenómeno, sistema, concepto o consecuencia (analizar sus partes y relaciones, o discutirlo sin pedir
+        argumentos): uso comprensivo y PISA 1.'
+      - 'Discutir con argumentos, evidencias o postura: explicación de fenómenos y PISA 3.'
+      - 'Usar lenguaje o representaciones científicas: uso comprensivo y PISA 1. Las gráficas y tablas de datos o
+        resultados no entran aquí: son datos.'
+      - 'Apreciar o dar importancia: ninguna. Construir una visión sin pedir argumentos: ninguna. Explicar o justificar
+        una importancia no es apreciar: se decide con casos.objeto_no_fenomeno.'
+      - 'Valorar datos, evidencias o el alcance de una conclusión: indagación y PISA 2.'
+      citas:
+      - marco: icfes
+        pagina_pdf: 28
+        texto: establecer relaciones entre ellos o con fenómenos que se observan con frecuencia
+      - marco: icfes
+        pagina_pdf: 29
+        texto: buscar, seleccionar, organizar e interpretar información relevante
+      - marco: pisa
+        pagina_pdf: 34
+        texto: Explanations in science require different forms of representations and students need to be able to use
+          written text, diagrams, charts and graphs.
+      - marco: pisa
+        pagina_pdf: 35
+        texto: They should also be able to make judgements about the conclusions that might be drawn from such evidence
+          and whether they are warranted
+      - marco: pisa
+        pagina_pdf: 36
+        texto: Research, evaluate and use scientific information for decision making and action
+      fuera_de_la_fuente:
+      - El reparto según aquello sobre lo que recae el verbo, y «discutir».
+      - Apreciar, dar importancia y construir una visión.
+      - '«Valorar datos»: la cita de PISA habla de juzgar conclusiones; el ICFES no lo menciona.'
+      ejemplos:
+      - id_unidad: CO-EBC-2004:G8-9.entorno_vivo.6
+        texto: Analizo las consecuencias del control de la natalidad en las poblaciones.
+        marca:
+        - icfes_uso_comprensivo
+        - pisa_1
+      - id_unidad: MX-PSINT-F6:G3.22
+        texto: Valora el aprovechamiento de propiedades de compuestos iónicos y moleculares en el cuerpo humano y en
+          diferentes ámbitos.
+        marca: []
+    comunicar:
+      regla: Comunicar o divulgar marca según lo que se comunica.
+      reparto:
+      - 'Resultados, conclusiones o el proceso de una indagación: indagación y PISA 2.'
+      - 'Información o fuentes: indagación y PISA 3.'
+      - 'Divulgar acciones, campañas o producciones sin información, datos ni evidencia nombrados: no marca.'
+      citas:
+      - marco: pisa
+        pagina_pdf: 35
+        texto: Those who possess this competency can interpret the meaning of scientific evidence and its implications
+          for a specified audience in their own words, using diagrams or other representations as appropriate.
+      - marco: pisa
+        pagina_pdf: 36
+        texto: Research, evaluate and use scientific information for decision making and action
+      fuera_de_la_fuente:
+      - 'Todo lo del ICFES: su definición no menciona comunicar.'
+      - El caso de divulgar acciones.
+      ejemplos:
+      - id_unidad: CO-EBC-2004:G6-7.me_aproximo.21
+        texto: Comunico oralmente y por escrito el proceso de indagación y los resultados que obtengo, utilizando gráficas,
+          tablas y ecuaciones aritméticas.
+        marca:
+        - icfes_indagacion
+        - pisa_2
+        - C05
+    objeto_no_fenomeno:
+      regla: Explicar, justificar o argumentar marca explicación de fenómenos y PISA 1 cuando recae sobre un fenómeno o
+        problema científico, un modelo, una afirmación científica o las implicaciones de la ciencia para la sociedad,
+        la salud o el ambiente.
+      reparto:
+      - Justificar una decisión o una postura marca PISA 3.
+      - 'Si el objeto no es científico (normas del grupo, convivencia), no marca.'
+      citas:
+      - marco: icfes
+        pagina_pdf: 28
+        texto: establecer la validez o coherencia de una afirmación o de un argumento relacionado con un fenómeno o problema
+          científico
+      - marco: pisa
+        pagina_pdf: 34
+        texto: explain the potential implications of scientific knowledge for society
+      fuera_de_la_fuente:
+      - Llevar las implicaciones y la importancia a la explicación de fenómenos del ICFES.
+      - La salud y el ambiente.
+      ejemplos:
+      - id_unidad: CO-DBA-CN:G8.D5.E4
+        texto: Explica la importancia de la aplicación de medidas preventivas de patologías relacionadas con el sistema
+          reproductor.
+        marca:
+        - icfes_explicacion_fenomenos
+        - pisa_1
+    solucion_tecnologica:
+      regla: Es solución lo que el estudiante propone, diseña, construye, aplica o prueba para resolver un problema de
+        ciencia, tecnología, salud o ambiente (objeto, dispositivo, procedimiento, estrategia, iniciativa o acción),
+        nombre o no el conocimiento científico. Marca uso comprensivo y PISA 1; las demás competencias, si el texto
+        además las exige.
+      razon: Seleccionar instrumentos y prever pruebas dentro del diseño de una solución tecnológica no cuenta como
+        «plantear procedimientos» de indagación, porque ese procedimiento no responde una pregunta científica sino que
+        construye un artefacto.
+      reparto:
+      - 'Los pasos de diseño (representar, describir, seleccionar materiales o instrumentos, prever costo o tiempo,
+        proponer cómo probar) no marcan por sí solos indagación ni PISA 2.'
+      - Ejecutar la prueba y registrar o analizar lo que arroja se marca según las listas de cada competencia.
+      - 'Diseñar una experiencia para responder una pregunta o demostrar una ley no es solución: es indagación y PISA 2.'
+      - Cuidado, hábitos o actitudes sin problema ni solución no marcan.
+      citas:
+      - marco: icfes
+        pagina_pdf: 28
+        texto: comprender y usar nociones, conceptos y teorías de las ciencias naturales en la solución de problemas
+      - marco: pisa
+        pagina_pdf: 34
+        texto: Explaining in science also extends to predicting what will happen and proposing solutions to science-related
+          problems. For example, planning ways of mitigating the effects of future sea-level rises.
+      fuera_de_la_fuente:
+      - '«Nombre o no el conocimiento científico».'
+      - Los pasos de diseño y su razón.
+      - La separación con el diseño de experiencias.
+      ejemplos:
+      - id_unidad: BR-BNCC-EF-2018:EF08CI05
+        texto: Propor ações coletivas para otimizar o uso de energia elétrica em sua escola e/ou comunidade, com base
+          na seleção de equipamentos segundo critérios de sustentabilidade (consumo de energia e eficiência energética)
+          e hábitos de consumo responsável.
+        marca:
+        - icfes_uso_comprensivo
+        - pisa_1
+      - id_unidad: CO-DBA-CN:G9.D4.E3
+        texto: Diseña experiencias que puedan demostrar cada una de las leyes de Mendel y los resultados numéricos obtenidos.
+        marca:
+        - icfes_indagacion
+        - pisa_2
   icfes:
     valores:
     - uso_comprensivo
     - explicacion_fenomenos
     - indagacion
-    - ninguna
     uso_comprensivo:
       definicion: Capacidad de comprender y usar nociones, conceptos y teorías de las ciencias naturales en la solución
         de problemas, y de establecer relaciones entre ellos o con fenómenos que se observan con frecuencia.
@@ -99,14 +286,14 @@ competencias:
       - Reconoce, diferencia, compara o relaciona nociones, conceptos y fenómenos.
       - Identifica, describe o clasifica conceptos y fenómenos.
       - Usa un concepto o una ley para resolver un problema o calcular.
-      - Propone o construye una solución tecnológica o una acción usando conocimiento científico.
+      - Propone, diseña, construye, aplica o prueba una solución a un problema (casos.solucion_tecnologica).
       no_cuenta:
       - Pide explicar por qué ocurre algo (explicación de fenómenos).
       - Pide preguntar, predecir, experimentar, medir, buscar información o interpretar datos (indagación).
       - Busca regularidades, patrones o relaciones de causa y efecto en datos u observaciones (indagación).
       fuera_de_la_fuente:
       - '«Identifica, describe o clasifica»: lectura de «reconocimiento» y «diferenciación».'
-      - '«Solución tecnológica o acción»: decisión 6 de D61.'
+      - '«Solución»: decisión 6 de D61 y séptima adenda.'
       ejemplos:
         si:
         - id_unidad: CO-EBC-2004:G6-7.entorno_fisico.10
@@ -133,13 +320,13 @@ competencias:
           problema, deducir la validez de un argumento a partir de los referentes conceptuales y la comprensión
           y uso de modelos que representan fenómenos o teorías científicas.
       cuenta:
-      - Explica, justifica, argumenta o da razón de un fenómeno.
+      - Explica, justifica, argumenta o da razón de un fenómeno, un problema o las implicaciones de la ciencia
+        (casos.objeto_no_fenomeno).
       - Comprende o usa un modelo que representa un fenómeno o una teoría.
       - Construye o evalúa un modelo para explicar.
       - Establece la validez o coherencia de una afirmación o un argumento sobre un fenómeno.
       no_cuenta:
       - Solo nombra, describe o relaciona sin pedir razones (uso comprensivo).
-      - La explicación sale de un proceso de indagación que el texto pide y que reúne más acciones (indagación).
       fuera_de_la_fuente:
       - '«Construye o evalúa un modelo»: la fuente habla de comprender y usar modelos.'
       ejemplos:
@@ -177,8 +364,11 @@ competencias:
       - Busca, selecciona, organiza, analiza o interpreta información, datos o resultados; elabora gráficas o tablas.
       - Busca regularidades, patrones o relaciones de causa y efecto en datos u observaciones.
       - Formula hipótesis, hace experimentos, mide o saca conclusiones.
-      - Evalúa información o comunica el proceso de indagación.
+      - Evalúa información o comunica el proceso, los resultados o las conclusiones de una indagación.
+      - Valora datos, evidencias o el alcance de una conclusión.
       no_cuenta:
+      - Selecciona instrumentos o prevé pruebas dentro del diseño de una solución tecnológica
+        (casos.solucion_tecnologica).
       - Usa un concepto o una ley sin preguntar, predecir ni trabajar con información o datos (uso comprensivo o
         explicación).
       fuera_de_la_fuente:
@@ -202,7 +392,7 @@ competencias:
           corresponde: uso_comprensivo
           razon: aplica una ley para calcular; no plantea preguntas ni interpreta datos.
     ninguna:
-      definicion: El enunciado no exige un desempeño científico.
+      definicion: 'No es un código: las tres competencias del ICFES en 0.'
       cita: 'Sin cita: categoría propia de D61; el marco del ICFES no la define.'
       ejemplos:
         si:
@@ -221,7 +411,6 @@ competencias:
     - '1'
     - '2'
     - '3'
-    - ninguna
     '1':
       nombre: Explain phenomena scientifically
       definicion: Producir y evaluar explicaciones y soluciones para fenómenos y problemas naturales y tecnológicos.
@@ -235,13 +424,13 @@ competencias:
           and problems
       cuenta:
       - Recuerda y aplica conocimiento científico; describe, relaciona o explica.
-      - Usa distintas representaciones y pasa de una a otra.
+      - Usa distintas representaciones de conceptos o modelos y pasa de una a otra (las de datos van a la 2).
       - Identifica, construye o evalúa modelos.
       - Hace y justifica predicciones o soluciones; reconoce o formula hipótesis explicativas.
       - Explica las implicaciones del conocimiento científico para la sociedad.
       no_cuenta:
-      - El desempeño es preguntar, diseñar, investigar o interpretar datos (2).
-      - El desempeño es evaluar información o argumentar una decisión (3).
+      - Preguntar, diseñar, investigar o interpretar datos (2).
+      - Evaluar información o argumentar una decisión (3).
       fuera_de_la_fuente:
       - '«Describe, relaciona o explica»: lectura del título y de la primera viñeta del recuadro.'
       - 'Solución tecnológica construida o probada: decisión 6 de D61.'
@@ -277,7 +466,11 @@ competencias:
       - Interpreta datos en distintas representaciones, saca conclusiones de ellos y valora su alcance.
       - Representa o transforma datos.
       - Ejecuta una investigación o un experimento; mide y registra datos.
+      - Valora datos o evidencias.
+      - Comunica resultados, conclusiones o el proceso de una indagación.
       no_cuenta:
+      - Selecciona instrumentos o prevé pruebas dentro del diseño de una solución tecnológica
+        (casos.solucion_tecnologica).
       - Formula una explicación o una predicción sin pedir investigarla (1).
       - Evalúa fuentes o argumenta una decisión (3).
       fuera_de_la_fuente:
@@ -318,7 +511,7 @@ competencias:
       - Justifica con argumentos científicos una decisión o una postura, personal o colectiva.
       no_cuenta:
       - Propone una solución sin pedir información ni argumentos (1).
-      - Una decisión, un hábito o una actitud sin información ni argumento (ninguna).
+      - Una decisión, un hábito o una actitud sin información ni argumento (no marca ninguna).
       fuera_de_la_fuente:
       - '«Postura»: el recuadro habla de decisiones.'
       ejemplos:
@@ -333,7 +526,7 @@ competencias:
           corresponde: ninguna
           razon: es una decisión de hábito; no pide información ni argumentos.
     ninguna:
-      definicion: El enunciado no exige un desempeño científico.
+      definicion: 'No es un código: las tres competencias de PISA en 0.'
       cita: 'Sin cita: categoría propia de D61; el marco de PISA no la define.'
       ejemplos:
         si:
@@ -356,7 +549,15 @@ criterios:
     los fenómenos estudiados, facilitando la exploración de relaciones entre variables, la formulación de predicciones
     y la comprensión de procesos científicos.
   estado: lista nueva (D52 y D53 no definieron C03), aprobada en D61 y ajustada y confirmada en sus adendas
-  exige: El estudiante interviene sobre un fenómeno o un sistema, real o simulado.
+  exige: El estudiante manipula variables o condiciones, experimenta, simula, o prueba y ajusta algo que construye,
+    sobre un fenómeno o sistema real o simulado.
+  lista_cerrada:
+    regla: La lista «cuenta» es cerrada y manda; «exige» la resume. Aplicar una medida, estrategia, método o proyecto
+      sin ninguna de esas acciones es 0.
+    fuente: 'El enunciado del criterio: «manipule variables independientes, modifique las condiciones de los sistemas
+      simulados». También nombra instrumentos virtuales; medir va en C05.'
+    fuera_de_la_fuente:
+    - Que la lista sea cerrada.
   cuenta:
   - Manipula, modifica o controla variables o condiciones.
   - Experimenta, o realiza experimentos o actividades experimentales, aunque no nombre variables, si es el estudiante
@@ -435,6 +636,13 @@ criterios:
     - id_unidad: CO-EBC-2004:G10-11.entorno_fisico.6
       texto: Verifico el efecto de presión y temperatura en los cambios químicos.
       razon: verifica un efecto sin decir que cambie algo.
+    - id_unidad: MX-PSINT-F6:G3.13
+      texto: Diseña y lleva a cabo proyectos comunitarios con la intención de proponer medidas preventivas o alternativas
+        de solución, factibles y sustentables para el cuidado de la salud y el medio ambiente.
+      razon: lleva a cabo proyectos sin manipular variables, experimentar, simular ni probar y ajustar.
+      marca:
+      - icfes_uso_comprensivo
+      - pisa_1
 - id: C05
   dimension: Desarrollo de habilidades científicas mediante la experimentación virtual.
   criterio_corto: Desarrollo de habilidades de medición, análisis e interpretación experimental.
@@ -443,6 +651,21 @@ criterios:
     e interpretar fenómenos científicos para construir explicaciones sustentadas en evidencias.
   estado: lista del libro v3 (D52, D53) adaptada; ampliada y confirmada en las adendas a D61
   exige: El estudiante mide, registra, representa, analiza o interpreta datos, los haya producido quien sea.
+  dato:
+    definicion: Un valor, una medición, una observación registrada o un resultado que el texto nombra como tal (datos,
+      resultados, mediciones, registros, o gráficas y tablas de ellos), propio o ajeno.
+    no_es_dato: Una magnitud, propiedad o cantidad nombrada como concepto (masa, temperatura, cantidad de sustancia),
+      la información, los textos, las fuentes, los ejemplos ni los modelos.
+    medir: Pedir que se mida es 1 aunque solo se nombre la magnitud.
+    citas:
+    - marco: icfes
+      pagina_pdf: 29
+      texto: interpretar o elaborar gráficas o tablas de datos para reconocer correlaciones
+    - marco: pisa
+      pagina_pdf: 40
+      texto: Concepts of measurement, e.g. quantitative (measurements), qualitative (observations)
+    fuera_de_la_fuente:
+    - La definición y la lista de lo que no es dato; ninguna de las dos fuentes define «dato».
   cuenta:
   - Mide con un instrumento, real o virtual.
   - Registra datos u observaciones, en tablas, esquemas, gráficas o informes.
@@ -491,6 +714,12 @@ criterios:
       texto: Determina las corrientes y los voltajes en elementos resistivos de un circuito eléctrico utilizando
         la ley de Ohm.
       razon: calcula con la ley de Ohm; no menciona datos.
+    - id_unidad: CO-EBC-2004:G8-9.entorno_fisico.1
+      texto: Comparo masa, peso, cantidad de sustancia y densidad de diferentes materiales.
+      razon: compara magnitudes nombradas como concepto; no hay datos.
+      marca:
+      - icfes_uso_comprensivo
+      - pisa_1
     - id_unidad: MX-PSINT-F6:G2.5
       texto: Conoce los instrumentos de medición y realiza conversiones con los múltiplos y submúltiplos al referirse
         a una magnitud.

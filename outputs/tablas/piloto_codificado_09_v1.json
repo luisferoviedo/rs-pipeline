@@ -1,0 +1,171 @@
+{
+  "fecha": "2026-11-30T20:55:28-05:00",
+  "modelo": "claude-sonnet-5-5",
+  "libro": {
+    "ruta": "config/libro_codigos_09.yaml",
+    "version": "09_v5",
+    "sha256": "d036dde2eb3512ae38dea708a3e8508472610c04018620eed4e87cb94b4b7c11"
+  },
+  "muestra": {
+    "ruta": "data/processed/curriculo/muestra_piloto_09_v4.jsonl",
+    "sha256": "ea869110af7825dae4233766abd762c1e62e1fabaa6fa0b2d0b6811a3963b6b0"
+  },
+  "salida_detallada": {
+    "ruta": "data/processed/curriculo/piloto_codificado_09_v1.jsonl",
+    "sha256": "9a41dd190df24a10dae71f810eab926f635610ff59c1b7f9e3d57bd201e763fb"
+  },
+  "n_unidades": 35,
+  "distribucion": {
+    "competencia_icfes": {
+      "explicacion_fenomenos": 13,
+      "indagacion": 8,
+      "ninguna": 1,
+      "uso_comprensivo": 13
+    },
+    "competencia_pisa": {
+      "1": 28,
+      "2": 3,
+      "3": 3,
+      "ninguna": 1
+    },
+    "C03": {
+      "0": 34,
+      "1": 1
+    },
+    "C05": {
+      "0": 32,
+      "1": 3
+    },
+    "C08": {
+      "0": 35,
+      "1": 0
+    }
+  },
+  "veces_ninguna": {
+    "competencia_icfes": 1,
+    "competencia_pisa": 1
+  },
+  "n_textos_con_duda": 16,
+  "textos_con_duda": [
+    {
+      "id_texto": "T-e09126c0ad95",
+      "campos": [
+        "competencia_icfes"
+      ],
+      "motivo": "Empate relacionar/explicar; la exclusión de uso comprensivo sobre explicar sugeriría explicación."
+    },
+    {
+      "id_texto": "T-11abeb4e23c5",
+      "campos": [
+        "competencia_icfes"
+      ],
+      "motivo": "Predicción desde teoría sin datos: la regla literal da indagación; el desempeño parece uso de conceptos."
+    },
+    {
+      "id_texto": "T-0821ee1d1d75",
+      "campos": [
+        "competencia_icfes",
+        "C03"
+      ],
+      "motivo": "Acción de cuidado del entorno sin conocimiento científico explícito (¿ninguna?); aplicar una estrategia ¿es intervenir?"
+    },
+    {
+      "id_texto": "T-63dee0eb2390",
+      "campos": [
+        "competencia_icfes"
+      ],
+      "motivo": "Modelar sin pedir explicar: explicación o uso de conceptos."
+    },
+    {
+      "id_texto": "T-53039256a1f6",
+      "campos": [
+        "C05"
+      ],
+      "motivo": "Datos mencionados solo como ejemplo de falla en argumentos."
+    },
+    {
+      "id_texto": "T-651133e825d9",
+      "campos": [
+        "competencia_icfes"
+      ],
+      "motivo": "Explicar algo que no es un fenómeno."
+    },
+    {
+      "id_texto": "T-eb34f302c7ea",
+      "campos": [
+        "competencia_icfes",
+        "C08"
+      ],
+      "motivo": "Argumentar (explicación) frente a concluir desde datos (indagación); ¿sostener con datos es contrastar?"
+    },
+    {
+      "id_texto": "T-377df80684e4",
+      "campos": [
+        "competencia_icfes",
+        "competencia_pisa"
+      ],
+      "motivo": "Seleccionar, prever y proponer pruebas: parte de la solución o acciones de indagación y diseño."
+    },
+    {
+      "id_texto": "T-41cdb29d55ca",
+      "campos": [
+        "competencia_icfes",
+        "competencia_pisa"
+      ],
+      "motivo": "Cómo contar acciones cuando unas son el ámbito de otras; comunicar información no es comunicar una indagación."
+    },
+    {
+      "id_texto": "T-5e317e179ae7",
+      "campos": [
+        "competencia_icfes",
+        "competencia_pisa"
+      ],
+      "motivo": "Visión sobre la naturaleza de la ciencia: no encaja en las competencias ni en los ejemplos de ninguna."
+    },
+    {
+      "id_texto": "T-fa33c1f67612",
+      "campos": [
+        "competencia_pisa",
+        "C08"
+      ],
+      "motivo": "Hipótesis predictiva junto a datos: PISA 1 o 2; contraste implícito."
+    },
+    {
+      "id_texto": "T-8142c1ce1523",
+      "campos": [
+        "competencia_icfes"
+      ],
+      "motivo": "Empate comprender/explicar con la explicación como finalidad."
+    },
+    {
+      "id_texto": "T-672575af8be2",
+      "campos": [
+        "C05"
+      ],
+      "motivo": "Cantidades y masas: no está definido si cuentan como datos."
+    },
+    {
+      "id_texto": "T-40432a5fb943",
+      "campos": [
+        "competencia_icfes",
+        "competencia_pisa"
+      ],
+      "motivo": "Empate resuelto por orden; justificar una necesidad no es explicar un fenómeno ni dice usar argumentos científicos."
+    },
+    {
+      "id_texto": "T-5df9a83f8a32",
+      "campos": [
+        "competencia_icfes"
+      ],
+      "motivo": "Analizar y representar fenómenos no tiene competencia asignada; predicción como finalidad."
+    },
+    {
+      "id_texto": "T-91d4592283d6",
+      "campos": [
+        "competencia_icfes",
+        "competencia_pisa"
+      ],
+      "motivo": "Analizar, discutir y divulgar sin competencia clara; el conteo cambia el resultado."
+    }
+  ]
+}

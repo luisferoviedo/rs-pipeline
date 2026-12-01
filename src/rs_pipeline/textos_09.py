@@ -368,10 +368,10 @@ def _escribir_resumen(ruta: Path, resumen: dict) -> None:
 
 
 def correr(carpeta_datos: Path, carpeta_resumenes: Path) -> tuple[dict, dict]:
-    datos_textos = carpeta_datos / "textos_unicos_09_v4.jsonl"
-    datos_muestra = carpeta_datos / "muestra_piloto_09_v4.jsonl"
-    res_textos = carpeta_resumenes / "textos_unicos_09_v4.json"
-    res_muestra = carpeta_resumenes / "muestra_piloto_09_v4.json"
+    datos_textos = carpeta_datos / "textos_unicos_09_v5.jsonl"
+    datos_muestra = carpeta_datos / "muestra_piloto_09_v5.jsonl"
+    res_textos = carpeta_resumenes / "textos_unicos_09_v5.json"
+    res_muestra = carpeta_resumenes / "muestra_piloto_09_v5.json"
     for ruta in (datos_textos, datos_muestra, res_textos, res_muestra):
         if ruta.exists():
             fallar(f"ya existe {ruta}; no se sobrescribe")
